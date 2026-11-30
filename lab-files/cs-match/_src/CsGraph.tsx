@@ -6,7 +6,7 @@
  *  Встаёт вместо MapGraph (алиас сборки) — шапка страницы, вкладки карт и всё остальное — наша страница матча v35. ‼️ Данные — пример (csRound.ts). */
 import { useMemo, type CSSProperties } from 'react'
 import { TeamLogo } from '@/atoms/TeamLogo'
-import { PLAYERS, R17, ROUNDS, LIVE_ROUND, ROUND_LEN, BOMB_LEN, PLANT, TEAMS, MAP_NAME, REASON, WEAPON_NAME, STATS, sideOf, posAt, hpAt, pastRound, teamOfNick, type Ev, type Team } from './csRound'
+import { NADES, PLAYERS, R17, ROUNDS, LIVE_ROUND, ROUND_LEN, BOMB_LEN, PLANT, TEAMS, MAP_NAME, REASON, WEAPON_NAME, STATS, sideOf, posAt, hpAt, pastRound, teamOfNick, type Ev, type Team } from './csRound'
 import { useCs, setCs, goLive } from './csStore'
 import './cs.css'
 
@@ -60,6 +60,7 @@ export function MapGraph() {
         </ol>
         <div className="csg-map" onMouseLeave={() => setCs({ hover: null })}>
           <img src="../img/map/mirage.png" alt={'Радар ' + MAP_NAME} draggable={false} />
+          {live && NADES.filter(([a, b]) => t >= a && t <= b).map(([a, , at, k]) => <span key={a + k} className={'csg-nade csg-nade--' + k} style={{ left: z(at[0]) + '%', top: z(at[1]) + '%' }} title={k === 'smoke' ? 'Дым' : 'Молотов'} />)}
           {planted && <span className="csg-bomb" style={{ left: z(PLANT.at[0]) + '%', top: z(PLANT.at[1]) + '%' }}><Ic n={over && (over as { reason: string }).reason === 'bomb' ? 'icon_bomb_explosion_default' : 'icon_bomb_default'} s={16} title="Бомба" /></span>}
           {killer && (() => { const a = pos(killer.killer), b = pos(killer.victim)
             return <svg className="csg-shot" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1={z(a[0])} y1={z(a[1])} x2={z(b[0])} y2={z(b[1])} /></svg> })()}
@@ -110,10 +111,13 @@ export function Players({ t, ev, side, focus, past }: { t: number; ev: Ev[]; sid
         const k = ev.filter((e) => e.kind === 'kill' && e.killer === p.nick && e.t <= t).length, d = hp ? 0 : 1
         return (
           <button key={p.nick} type="button" className={'csg-pl__p' + (hp ? '' : ' is-dead') + (focus === p.nick ? ' is-hot' : '')} onClick={() => setCs({ focus: focus === p.nick ? null : p.nick })}>
-            <span className="csg-pl__a">{p.nick.slice(0, 2)}<i className={'num' + (hp && hp < 30 ? ' is-low' : '')}>{hp}</i></span>
-            <span className="csg-pl__kad num">{st.k + k} {st.a} {st.d + d}</span>
-            <b>{p.nick}</b>
-            <small className="num">${st.money.toLocaleString('ru-RU')}</small>
+            <span className="csg-pl__a">{p.nick.slice(0, 2)}{!hp && <Ic n="icon_skull_default" s={14} />}</span>
+            <span className="csg-pl__info">
+              <b>{p.nick}</b>
+              <span className="csg-pl__hp"><i style={{ width: hp + '%' }} className={hp < 30 ? 'is-low' : ''} /><em className="num">{hp}</em></span>
+              <span className="csg-pl__eq">{hp ? <Wpn w={st.weapon} h={11} /> : null}<small className="num">${st.money.toLocaleString('ru-RU')}</small></span>
+              <span className="csg-pl__kad num"><span>{st.k + k}<small>K</small></span><span>{st.a}<small>A</small></span><span>{st.d + d}<small>D</small></span></span>
+            </span>
           </button>)
       })}
     </div>)

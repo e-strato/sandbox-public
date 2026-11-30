@@ -9,14 +9,14 @@ import { setCs, goLive } from './csStore'
 import { useRoundView, TEAM_OD, Ic } from './CsGraph'
 
 const ICON = { elim: 'icon_skull_default', bomb: 'icon_bomb_explosion_default', defuse: 'icon_defuse_default', time: '' } as const
-const Clock = () => <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l3.6 2.1-1 1.7L11 13.5V7Z" /></svg>
+const Clock = () => <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l3.6 2.1-1 1.7L11 13.5V7Z" /></svg>
 
 export function MatchMedia() {
   const { s, score } = useRoundView()
   const side = sideOf(s.round), now = sideOf(LIVE_ROUND)
   const table = (x: Team) => (
     <div className={'csb-t cs-' + now[x]}>
-      <div className="csb-hd"><span className="csb-name"><TeamLogo team={TEAM_OD[x]} size={18} />{TEAMS[x].name}</span>
+      <div className="csb-hd"><span className="csb-name"><TeamLogo team={TEAM_OD[x]} size={16} />{TEAMS[x].tag}</span>
         <span title="Убийства (в голову)">K</span><span title="Помощь">A</span><span title="Смерти">D</span><span>ADR</span><span>KAST</span></div>
       {PLAYERS.filter((p) => p.team === x).map((p) => { const t = STATS[p.nick]
         return (
@@ -32,7 +32,7 @@ export function MatchMedia() {
         return (
           <button key={n} type="button" disabled={!r && !live} className={'csb-c' + (i === 12 ? ' is-half' : '') + (n === s.round ? ' is-sel' : '') + (live ? ' is-live' : '')}
             onClick={() => live ? goLive() : setCs({ round: n, live: false, hover: null })} title={r ? `Раунд ${n} · ${TEAMS[r.win].tag} · ${REASON[r.reason]} · ${r.score[0]}:${r.score[1]}` : live ? `Раунд ${n} · идёт` : undefined}>
-            {r && r.win === x && <span className={'cs-' + sideOf(n)[x]}>{r.reason === 'time' ? <Clock /> : <Ic n={ICON[r.reason]} s={11} />}</span>}
+            {r && r.win === x && <span className={'cs-' + sideOf(n)[x]}>{r.reason === 'time' ? <Clock /> : <Ic n={ICON[r.reason]} s={10} />}</span>}
           </button>)
       })}
     </div>)
