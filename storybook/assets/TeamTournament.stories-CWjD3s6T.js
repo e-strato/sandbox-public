@@ -1,0 +1,7 @@
+import{j as t}from"./iframe-DlOTT7ss.js";import{b as m}from"./data-BVnuCmOd.js";import{T as a}from"./TeamTournament-AGrmrvTt.js";import"./preload-helper-PPVm8Dsz.js";import"./db-C0JPCiI4.js";import"./index-BP7_22us.js";import"./Icon-BabHLFDd.js";import"./TeamLogo-Cjvj3cIX.js";import"./EntityTag-upRNCu6Z.js";import"./data-DlSX121h.js";import"./tour-CpBzosfT.js";import"./format-foynSphd.js";import"./state-13-6MXCF.js";import"./data-bWV3UsdC.js";const g={title:"Движок/Команда/Турнир/TeamTournament v1",component:a,tags:["concept"],parameters:{layout:"fullscreen",docs:{description:{component:"Страница команды движка (концепт) — «Турнир». Стоит на странице команды v1. Команды — TI 2026 из базы."}}},decorators:[o=>t.jsx("div",{className:"eng-surface",style:{padding:20,width:320},children:t.jsx(o,{})})]},e={name:"Team Spirit · идёт матч",render:()=>t.jsx(a,{t:m("team-spirit")})},r={name:"Team Liquid",render:()=>t.jsx(a,{t:m("team-liquid")})};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
+  name: 'Team Spirit · идёт матч',
+  render: () => <TeamTournament t={team('team-spirit')} />
+}`,...e.parameters?.docs?.source}}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  name: 'Team Liquid',
+  render: () => <TeamTournament t={team('team-liquid')} />
+}`,...r.parameters?.docs?.source}}};const L=["Spirit","Liquid"];export{r as Liquid,e as Spirit,L as __namedExportsOrder,g as default};

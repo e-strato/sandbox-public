@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Вход · GoatScout · лаба</title>
+<!-- Лаба login (193-26, созвон 30.11, блок 31: «страницу логина продумать — первыми будут ~10 пользователей»).
+     Закрытая бета: вход → код приглашения → «ты в бете, № 07 из 10». Вид — ?v= led · glass · pass · waves, шаг — ?step=1…3.
+     Бренд — goatscout-design: знак mark-white, Inter Tight капсом, ink / violet / signal / lilac / blaze / cream. ‼️ Места, код, номер — пример. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Google+Sans+Flex:wght@400;500;600;700&family=Geist+Mono:wght@500;600;700&display=swap" />
+<style>
+:root { --ink: #0B0910; --aub: #1B0C35; --violet: #6115D8; --deep: #4A2186; --signal: #7B55E8; --lilac: #C9B8FF; --blaze: #FF5A1F; --amber: #FFB23F; --cream: #FFF0DC;
+  --text: #F4F1FF; --text-2: #B9AEDB; --text-3: #7E7699; --line: #ffffff14; --fill: #ffffff0d; --page: #000;
+  --sans: 'Google Sans Flex', system-ui, sans-serif; --disp: 'Inter Tight', var(--sans); --mono: 'Geist Mono', ui-monospace, monospace; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--page); color: var(--text); font: 400 14px/20px var(--sans); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+.lg { position: relative; min-height: 100vh; overflow: hidden; display: grid; }
+
+/* ── форма (общая для всех видов) */
+.lg-card { position: relative; z-index: 2; width: 400px; max-width: calc(100vw - 32px); padding: 28px; border-radius: 20px; background: #121016e6; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -20px #000; backdrop-filter: blur(18px); }
+.lg-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; font: 800 15px/1 var(--disp); letter-spacing: .02em; text-transform: uppercase; }
+.lg-brand img { width: 26px; height: 32px; }
+.lg-brand small { margin-left: auto; padding: 4px 8px; border-radius: 6px; background: #7B55E826; color: var(--lilac); font: 700 10px/1 var(--mono); letter-spacing: .08em; }
+.lg-h { margin: 0 0 6px; font: 800 26px/30px var(--disp); letter-spacing: -.01em; }
+.lg-sub { margin: 0 0 18px; color: var(--text-2); }
+.lg-seats { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 10px 12px; border-radius: 12px; background: var(--fill); }
+.lg-seats__dots { display: flex; gap: 4px; }
+.lg-seats__dots i { width: 10px; height: 10px; border-radius: 3px; background: #ffffff1a; }
+.lg-seats__dots i.on { background: var(--signal); box-shadow: 0 0 8px #7B55E899; }
+.lg-seats__dots i.me { background: var(--blaze); box-shadow: 0 0 10px #FF5A1Faa; animation: lg-blink 1.4s ease-in-out infinite; }
+@keyframes lg-blink { 50% { opacity: .35; } }
+.lg-seats b { font: 600 12px/16px var(--mono); white-space: nowrap; }
+.lg-seats span { color: var(--text-3); font-size: 12px; white-space: nowrap; }
+.lg-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 46px; margin-top: 8px; border: 0; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; cursor: pointer; transition: background .15s, transform .15s; }
+.lg-btn:hover { background: #ffffff17; }
+.lg-btn:active { transform: scale(.99); }
+.lg-btn svg { width: 18px; height: 18px; flex: none; }
+.lg-btn--main { background: linear-gradient(180deg, #8a66f0, var(--violet)); box-shadow: inset 0 1px 0 #ffffff40, 0 8px 24px -8px #6115D8; color: #fff; }
+.lg-btn--main:hover { background: linear-gradient(180deg, #9676f3, #6c22e0); }
+.lg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lg-or { display: flex; align-items: center; gap: 12px; margin: 16px 0 8px; color: var(--text-3); font-size: 12px; }
+.lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.lg-field { display: flex; gap: 8px; }
+.lg-lbl { display: flex; justify-content: space-between; margin: 12px 0 6px; color: var(--text-2); font-size: 12px; font-weight: 500; }
+.lg-lbl a { color: var(--lilac); text-decoration: none; }
+.lg-field input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: #00000059; box-shadow: inset 0 0 0 1px var(--line); outline: none; }
+.lg-field input:focus { box-shadow: inset 0 0 0 1px var(--signal), 0 0 0 3px #7B55E833; }
+.lg-field .lg-btn { width: auto; margin: 0; padding: 0 16px; }
+.lg-foot { margin: 16px 0 0; color: var(--text-3); font-size: 12px; text-align: center; }
+.lg-foot a { color: var(--lilac); text-decoration: none; }
+/* шаг 2 — код приглашения */
+.lg-who { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 8px 10px; border-radius: 12px; background: var(--fill); }
+.lg-who img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.lg-who b { display: block; font-weight: 600; }
+.lg-who small { color: var(--text-3); font-size: 12px; }
+.lg-who em { margin-left: auto; color: var(--text-3); font: 500 12px/1 var(--sans); font-style: normal; cursor: pointer; }
+.lg-code { display: grid; grid-template-columns: repeat(3, 1fr) 14px repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.lg-code span { display: grid; place-items: center; height: 56px; border-radius: 12px; background: #00000059; box-shadow: inset 0 0 0 1px var(--line); font: 700 22px/1 var(--mono); }
+.lg-code span.on { box-shadow: inset 0 0 0 1px var(--signal), 0 0 0 3px #7B55E833; }
+.lg-code span.on::after { content: ""; width: 2px; height: 24px; background: var(--lilac); animation: lg-blink 1s steps(2) infinite; }
+.lg-code i { align-self: center; height: 2px; background: var(--text-3); border-radius: 1px; }
+.lg-hint { margin: 0 0 8px; color: var(--text-3); font-size: 12px; }
+/* шаг 3 — готово */
+.lg-done { text-align: center; }
+.lg-num { margin: 6px 0 4px; font: 900 64px/1 var(--disp); letter-spacing: -.03em; background: linear-gradient(180deg, #fff, var(--lilac)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lg-num small { font-size: 24px; color: var(--text-3); -webkit-text-fill-color: var(--text-3); }
+.lg-perks { display: grid; gap: 6px; margin: 18px 0 4px; text-align: left; }
+.lg-perks div { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--fill); }
+.lg-perks b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #7B55E826; color: var(--lilac); font: 700 11px/1 var(--mono); }
+.lg-step { animation: lg-in .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes lg-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ── LED: табло из точек — GOATSCOUT, под мышью свет; на «готово» — WELCOME #07 */
+.v-led { grid-template-rows: auto auto 1fr; justify-items: center; background: radial-gradient(60% 50% at 50% 0%, #1B0C35, transparent 70%), var(--page); }
+.v-led canvas { width: min(1200px, 100vw - 32px); height: auto; margin: 56px 0 8px; }
+.v-led .lg-card { align-self: start; }
+.v-led .lg-tag { margin: 0 0 24px; color: var(--text-3); font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+
+/* ── GLASS: живая страница матча за матовым стеклом; на «готово» стекло тает */
+.v-glass { place-items: center; }
+.v-glass iframe { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); border: 0; pointer-events: none; filter: blur(14px) brightness(.45) saturate(1.2); transform: scale(1.02); transition: filter 1.4s ease, transform 1.4s ease; }
+.v-glass::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(50% 60% at 50% 50%, transparent, #000a); pointer-events: none; transition: opacity 1.4s; }
+.v-glass.is-done iframe { filter: blur(0) brightness(1) saturate(1); transform: scale(1); }
+.v-glass.is-done::after { opacity: 0; }
+.v-glass.is-done .lg-card { transition: opacity .6s 1.6s, transform .6s 1.6s; opacity: 0; transform: translateY(12px); pointer-events: none; }
+.v-glass .lg-live { position: absolute; z-index: 2; top: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: #000a; box-shadow: 0 0 0 1px var(--line); backdrop-filter: blur(10px); font-size: 13px; }
+.v-glass .lg-live i { width: 7px; height: 7px; border-radius: 50%; background: #ff4d4f; animation: lg-blink 1.2s infinite; }
+.v-glass.is-done .lg-live { opacity: 0; transition: opacity .4s; }
+
+/* ── PASS: пропуск беты — голографическая карта, наклон под мышью; заполняется по шагам, на «готово» — штамп */
+.v-pass { grid-template-columns: 1fr 1fr; align-items: center; background: radial-gradient(70% 70% at 25% 50%, #1B0C35, transparent 70%), var(--page); }
+.v-pass .lg-stage { display: grid; place-items: center; perspective: 1200px; }
+.pass { position: relative; width: 340px; height: 520px; border-radius: 24px; padding: 26px; overflow: hidden; transform-style: preserve-3d; transition: transform .15s ease-out; box-shadow: 0 40px 90px -20px #000, 0 0 0 1px #ffffff22;
+  background: radial-gradient(120% 80% at var(--mx, 30%) var(--my, 20%), #ffffff30, transparent 45%), conic-gradient(from 210deg at 70% 30%, #6115D8, #7B55E8, #C9B8FF, #FF5A1F, #6115D8); }
+.pass::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #ffffff10 0 2px, transparent 2px 7px); mix-blend-mode: overlay; }
+.pass::after { content: ""; position: absolute; left: 0; right: 0; top: 348px; height: 0; border-top: 2px dashed #0B091055; }
+.pass__in { position: relative; display: flex; flex-direction: column; height: 100%; color: var(--ink); }
+.pass__top { display: flex; align-items: center; gap: 8px; font: 900 16px/1 var(--disp); text-transform: uppercase; letter-spacing: .02em; }
+.pass__top img { width: 28px; height: 34px; filter: brightness(0); }
+.pass__top small { margin-left: auto; font: 700 11px/1 var(--mono); letter-spacing: .12em; }
+.pass__title { margin: 40px 0 0; font: 900 54px/.9 var(--disp); text-transform: uppercase; letter-spacing: -.03em; }
+.pass__no { margin-top: 10px; font: 700 15px/1 var(--mono); }
+.pass__who { display: flex; align-items: center; gap: 12px; margin-top: auto; margin-bottom: 74px; min-height: 48px; }
+.pass__who img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 2px #0B091033; }
+.pass__who .ph { width: 48px; height: 48px; border-radius: 12px; border: 2px dashed #0B091055; }
+.pass__who b { display: block; font: 800 20px/1.1 var(--disp); }
+.pass__who small { font: 600 11px/1 var(--mono); opacity: .7; letter-spacing: .06em; text-transform: uppercase; }
+.pass__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; height: 52px; font: 700 11px/1 var(--mono); letter-spacing: .1em; }
+.pass__bar i { display: block; height: 30px; flex: 1; margin-left: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px); opacity: .85; }
+.stamp { position: absolute; right: 18px; top: 190px; padding: 8px 14px; border: 3px solid var(--blaze); border-radius: 10px; color: var(--blaze); font: 900 26px/1 var(--disp); letter-spacing: .04em; text-transform: uppercase; transform: rotate(-14deg) scale(2); opacity: 0; mix-blend-mode: multiply; }
+.is-done .stamp { animation: lg-stamp .45s cubic-bezier(.2, 1.4, .4, 1) .2s forwards; }
+@keyframes lg-stamp { to { transform: rotate(-14deg) scale(1); opacity: .92; } }
+.v-pass .lg-form { display: grid; place-items: center start; padding-right: 8vw; }
+
+/* ── WAVES: брендовый паттерн — растровые волны из точек; крупный заголовок слева, форма справа */
+.v-waves { grid-template-columns: 1.1fr .9fr; align-items: center; }
+.v-waves canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v-waves .lg-hero { position: relative; z-index: 2; padding-left: 7vw; }
+.v-waves .lg-hero::before { content: ""; position: absolute; inset: -80px -60px -80px 0; z-index: -1; background: radial-gradient(closest-side, #0B0910f2, #0B0910b3 60%, transparent); }
+.v-waves .lg-hero img { width: 44px; height: 54px; margin-bottom: 28px; }
+.v-waves .lg-hero h1 { margin: 0; font: 900 clamp(48px, 6.4vw, 104px)/.88 var(--disp); text-transform: uppercase; letter-spacing: -.035em; }
+.v-waves .lg-hero h1 em { font-style: normal; color: var(--blaze); }
+.v-waves .lg-hero p { max-width: 420px; margin: 22px 0 0; color: var(--text-2); font-size: 16px; line-height: 24px; }
+.v-waves .lg-form { position: relative; z-index: 2; display: grid; place-items: center; }
+
+
+/* ── v6: кнопки и поля — как в продукте (Button v4: md 42, скругление 10, primary #3f238b; поля — фон #18181b, рамка #27272a) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 16px; border: 0; border-radius: 10px; font: 500 13px/18px var(--sans); cursor: pointer; white-space: nowrap; }
+.btn--primary { background: #3f238b; color: #fff; }
+.btn--secondary { background: #18181b; color: var(--text); }
+.btn--secondary:hover { background: #27272a; }
+.lg-wide { width: 100%; margin-top: 16px; }
+.is-ours .lg-card { background: #09090bf0; box-shadow: 0 0 0 1px #27272a, 0 30px 80px -20px #000; }
+.is-ours .lg-brand small { background: #3f238b; color: #fff; }
+.lg-in { position: relative; display: flex; align-items: center; height: 42px; margin-top: 8px; padding: 0 12px; gap: 10px; border-radius: 10px; background: #18181b; box-shadow: inset 0 0 0 1px #27272a; transition: box-shadow .15s; }
+.lg-in:first-of-type { margin-top: 0; }
+.lg-h + .lg-in { margin-top: 18px; }
+.lg-in:focus-within { box-shadow: inset 0 0 0 1px #8b5cf6, 0 0 0 3px #8b5cf62e; }
+.lg-in > svg { width: 18px; height: 18px; flex: none; fill: #8d8d94; }
+.lg-in:focus-within > svg { fill: #c9b8ff; }
+.lg-in input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font: 400 13px/18px var(--sans); }
+.lg-in input::placeholder { color: #8d8d94; }
+.lg-eye { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.lg-eye svg { width: 18px; height: 18px; fill: #8d8d94; }
+.lg-eye:hover { background: #27272a; } .lg-eye.on svg { fill: #c9b8ff; }
+.lg-opts { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: #a1a1aa; font-size: 12px; }
+.lg-opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.lg-opts input { width: 14px; height: 14px; margin: 0; accent-color: #8b5cf6; }
+.lg-opts a, .is-ours .lg-foot a { color: #c9b8ff; text-decoration: none; }
+.is-ours .lg-btn--main { height: 42px; border-radius: 10px; background: #3f238b; box-shadow: none; font: 500 13px/18px var(--sans); }
+.is-ours .lg-btn--main:hover { background: #4a2aa0; }
+.is-ours .lg-code span { height: 50px; border-radius: 10px; background: #18181b; box-shadow: inset 0 0 0 1px #27272a; }
+.is-ours .lg-code span.on { box-shadow: inset 0 0 0 1px #8b5cf6, 0 0 0 3px #8b5cf62e; }
+.is-ours .lg-who, .is-ours .lg-perks div { background: #18181b; }
+
+
+/* ── v9: шрифты продукта (tokens.css): заголовок — Title 1 (600 22/28), подпись — Body 1 (13/18), ссылки — Caption 1 (12/16); Google Sans */
+.is-std { --sans: "Google Sans", "Google Sans Flex", system-ui, sans-serif; }
+.is-std .lg-h { margin-bottom: 4px; font: 600 22px/28px var(--sans); letter-spacing: 0; }
+.is-std .lg-sub { margin-bottom: 16px; color: #a1a1aa; font: 400 13px/18px var(--sans); }
+.is-std .lg-h + .lg-in { margin-top: 16px; }
+.is-std .lg-opts, .is-std .lg-foot { font: 400 12px/16px var(--sans); }
+.is-std .lg-code span { font: 600 20px/1 var(--mono); }
+/* v10: фон — паттерн «волны» из v4 за пропуском и формой */
+.has-waves #waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.has-waves .lg-stage, .has-waves .lg-form { position: relative; z-index: 2; }
+
+/* телефон */
+@media (max-width: 799px) {
+  .lg-card { padding: 22px; }
+  .v-led canvas { margin-top: 28px; }
+  .v-pass, .v-waves { grid-template-columns: 1fr; align-content: start; gap: 20px; padding: 24px 0; }
+  .v-pass .lg-form, .v-waves .lg-form { padding: 0; place-items: center; }
+  .pass { width: 300px; height: 190px; padding: 18px; }
+  .pass__title { margin-top: 18px; font-size: 34px; }
+  .pass__who, .pass__bar, .pass::after { display: none; }
+  .stamp { top: 70px; font-size: 20px; }
+  .v-waves .lg-hero { padding: 0 16px; }
+  .v-waves .lg-hero img { width: 32px; height: 40px; margin-bottom: 16px; }
+  .v-waves .lg-hero p { font-size: 14px; }
+}
+</style></head>
+<body>
+<div id="lg" class="lg"></div>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search)
+  const V = q.get('v') || 'led', STD = (q.get('f') || '').startsWith('std'), WAVES = q.get('f') === 'std-waves', CLEAN = q.get('f') === 'clean' || STD, REG = q.get('f') === 'reg' || CLEAN, OURS = q.get('f') === 'ours' || REG, PWD = q.get('f') === 'pwd' || OURS   // v5: вход логином и паролем, без Steam / Google / Telegram
+  let step = +(q.get('step') || 1)
+  const SEATS = 10, TAKEN = 6, ME = 7, CODE = 'GS7K24'
+  const root = document.getElementById('lg')
+  const MARK = '../_assets/mark-white.svg', FACE = '../../widget-mvp-2/faces/yatoro.webp'
+  const ic = {
+    steam: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.96 9.2l5.36 2.22a2.83 2.83 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.14a2.84 2.84 0 0 1-5.62.56L2.4 14.8A10 10 0 1 0 12 2Zm-4.72 15.18-1.23-.5a2.13 2.13 0 1 0 1.17-2.92l1.27.53a1.57 1.57 0 1 1-1.2 2.9Zm9.4-7.24a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52Zm-4.4 0a1.89 1.89 0 1 1 1.88 1.89 1.89 1.89 0 0 1-1.88-1.89Z"/></svg>',
+    google: '<svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.4c-.24 1.4-1.66 4.1-5.4 4.1-3.25 0-5.9-2.69-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.6-2.5C16.73 3.6 14.6 2.6 12 2.6 6.82 2.6 2.6 6.82 2.6 12s4.22 9.4 9.4 9.4c5.43 0 9.03-3.82 9.03-9.19 0-.62-.07-1.09-.15-1.56H12Z"/></svg>',
+    tg: '<svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.87 1.33-1.76.83l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.4 13.1l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.54L20.6 2.9c.87-.32 1.63.2 1.3 1.4Z"/></svg>',
+  }
+  const seats = () => OURS ? '' : `<div class="lg-seats"><span class="lg-seats__dots">${Array.from({ length: SEATS }, (_, i) => `<i class="${i < TAKEN ? 'on' : i === ME - 1 && step > 1 ? 'me' : ''}"></i>`).join('')}</span><b>${TAKEN} / ${SEATS}</b><span>мест занято</span></div>`
+  const BRAND = `<div class="lg-brand"><img src="${MARK}" alt="" />GoatScout<small>BETA</small></div>`
+  const IU = '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 4.5V20h14v-1.5C19 16 16 14 12 14Z"/></svg>', IL = '<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>', EYE = '<svg viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>'
+  const card = () => { const brand = CLEAN ? '' : BRAND
+    if (REG) {   // v7: вход — только логин и пароль; регистрация — код приглашения → логин и пароль; дальше сразу открывается сайт
+      if (step === 1) return `<div class="lg-card lg-step">${brand}
+      <h1 class="lg-h">Вход</h1>
+      <label class="lg-in">${IU}<input type="text" placeholder="Логин" aria-label="Логин" autocomplete="username" /></label>
+      <label class="lg-in">${IL}<input type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" /><button type="button" class="lg-eye" aria-label="Показать пароль" onclick="const i=this.previousElementSibling;i.type=i.type==='password'?'text':'password';this.classList.toggle('on')">${EYE}</button></label>
+      <div class="lg-opts"><label><input type="checkbox" checked /> Запомнить меня</label><a href="#">Забыли пароль?</a></div>
+      <button class="btn btn--primary btn--md lg-wide" data-open>Войти</button>
+      <p class="lg-foot">${STD ? 'Нет аккаунта? <a href="#" data-go="2">Зарегистрироваться</a>' : 'Есть приглашение? <a href="#" data-go="2">Ввести код</a>'}</p></div>`
+      if (step === 2) return `<div class="lg-card lg-step">${brand}
+      ${STD ? '<h1 class="lg-h">Регистрация</h1><p class="lg-sub">Только по приглашению — введите код.</p>' : '<h1 class="lg-h">Код приглашения</h1><p class="lg-sub">Шесть знаков из приглашения.</p>'}
+      <div class="lg-code">${[0, 1, 2].map((i) => `<span>${CODE[i]}</span>`).join('')}<i></i>${[3, 4, 5].map((i) => `<span class="${i === 4 ? 'on' : ''}">${i < 4 ? CODE[i] : ''}</span>`).join('')}</div>
+      <button class="btn btn--primary btn--md lg-wide" data-go="3">${STD ? 'Продолжить' : 'Дальше'}</button>
+      <p class="lg-foot">Уже есть аккаунт? <a href="#" data-go="1">Войти</a></p></div>`
+      return `<div class="lg-card lg-step">${brand}
+      ${STD ? '<h1 class="lg-h">Регистрация</h1><p class="lg-sub">Код принят. Придумайте логин и пароль.</p>' : '<h1 class="lg-h">Логин и пароль</h1><p class="lg-sub">Код принят. Придумай, как будешь входить.</p>'}
+      <label class="lg-in">${IU}<input type="text" placeholder="Логин" aria-label="Логин" autocomplete="username" /></label>
+      <label class="lg-in">${IL}<input type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="new-password" /><button type="button" class="lg-eye" aria-label="Показать пароль" onclick="const i=this.previousElementSibling;i.type=i.type==='password'?'text':'password';this.classList.toggle('on')">${EYE}</button></label>
+      ${CLEAN ? '' : `<label class="lg-in">${IL}<input type="password" placeholder="Пароль ещё раз" aria-label="Пароль ещё раз" autocomplete="new-password" /><button type="button" class="lg-eye" aria-label="Показать пароль" onclick="const i=this.previousElementSibling;i.type=i.type==='password'?'text':'password';this.classList.toggle('on')">${EYE}</button></label>`}
+      <button class="btn btn--primary btn--md lg-wide" data-open>${STD ? 'Зарегистрироваться' : 'Создать и войти'}</button>${STD ? '<p class="lg-foot">Регистрируясь, вы принимаете <a href="#">условия</a>.</p>' : ''}
+      ${CLEAN ? '' : '<p class="lg-foot"><a href="#" data-go="2">← Другой код</a></p>'}</div>`
+    }
+    if (step === 1 && OURS) return `<div class="lg-card lg-step">${brand}
+      <h1 class="lg-h">Вход</h1><p class="lg-sub">Закрытая бета GoatScout — матчи раньше всех.</p>
+      <label class="lg-in"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 4.5V20h14v-1.5C19 16 16 14 12 14Z"/></svg><input type="text" placeholder="Логин или почта" aria-label="Логин" autocomplete="username" /></label>
+      <label class="lg-in"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg><input type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" /><button type="button" class="lg-eye" aria-label="Показать пароль" onclick="const i=this.previousElementSibling;i.type=i.type==='password'?'text':'password';this.classList.toggle('on')"><svg viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button></label>
+      <div class="lg-opts"><label><input type="checkbox" checked /> Запомнить меня</label><a href="#">Забыли пароль?</a></div>
+      <button class="btn btn--primary btn--md lg-wide" data-go="2">Войти</button>
+      <p class="lg-foot">Нет приглашения? <a href="#">Встать в очередь</a></p></div>`
+    if (step === 1 && PWD) return `<div class="lg-card lg-step">${brand}
+      <h1 class="lg-h">Вход</h1><p class="lg-sub">Закрытая бета: первые 10 человек смотрят матчи раньше всех.</p>${seats()}
+      <label class="lg-lbl">Логин</label><div class="lg-field"><input type="text" placeholder="Ник или почта" aria-label="Логин" autocomplete="username" /></div>
+      <label class="lg-lbl">Пароль<a href="#">Забыли?</a></label><div class="lg-field"><input type="password" placeholder="••••••••" aria-label="Пароль" autocomplete="current-password" /></div>
+      <button class="lg-btn lg-btn--main" data-go="2">Войти</button>
+      <p class="lg-foot">Нет приглашения? <a href="#">Встать в очередь</a></p></div>`
+    if (step === 1) return `<div class="lg-card lg-step">${brand}
+      <h1 class="lg-h">Вход</h1><p class="lg-sub">Закрытая бета: первые 10 человек смотрят матчи раньше всех.</p>${seats()}
+      <button class="lg-btn lg-btn--main" data-go="2">${ic.steam}Войти через Steam</button>
+      <div class="lg-row"><button class="lg-btn" data-go="2">${ic.google}Google</button><button class="lg-btn" data-go="2">${ic.tg}Telegram</button></div>
+      <div class="lg-or">или по почте</div>
+      <div class="lg-field"><input type="email" placeholder="you@mail.com" aria-label="Почта" /><button class="lg-btn" data-go="2">Ссылка</button></div>
+      <p class="lg-foot">Нет приглашения? <a href="#">Встать в очередь</a></p></div>`
+    if (step === 2) { const typed = 4
+      return `<div class="lg-card lg-step">${brand}
+      <div class="lg-who"><img src="${FACE}" alt="" /><span><b>Yatoro</b><small>${PWD ? 'вошёл по паролю' : 'через Steam'}</small></span><em data-go="1">Не я</em></div>
+      <h1 class="lg-h">Код приглашения</h1><p class="lg-sub">Шесть знаков из письма или от друга, который уже в бете.</p>
+      <div class="lg-code">${[0, 1, 2].map((i) => `<span>${CODE[i]}</span>`).join('')}<i></i>${[3, 4, 5].map((i) => `<span class="${i === typed ? 'on' : ''}">${i < typed ? CODE[i] : ''}</span>`).join('')}</div>
+      <p class="lg-hint">Код — на одно место. Твоё будет седьмым.</p>
+      <button class="lg-btn lg-btn--main" data-go="3">Войти в бету</button>
+      <p class="lg-foot">Кода нет — <a href="#">попросить у команды</a></p></div>` }
+    return `<div class="lg-card lg-step lg-done">${brand}
+      <p class="lg-sub" style="margin:0">Ты в бете, Yatoro</p>
+      <div class="lg-num">№ 07<small> / 10</small></div>
+      <div class="lg-perks"><div><b>1</b>Матчи и прогнозы раньше всех</div><div><b>2</b>Твои баллы — с первого дня</div><div><b>3</b>Пиши нам — правим сразу</div></div>
+      <button class="lg-btn lg-btn--main" data-go="1">Открыть матчи →</button></div>`
+  }
+
+  const view = {
+    led: () => `<canvas id="led" width="1200" height="200"></canvas><p class="lg-tag">закрытая бета · ${SEATS} мест</p>${card()}`,
+    glass: () => `<iframe src="../../ui-pages/match-engine.html?state=live" title="" tabindex="-1" aria-hidden="true"></iframe><div class="lg-live"><i></i>Сейчас: PARIVISION 1 : 1 Team Spirit · Map 3</div>${card()}`,
+    pass: () => `${WAVES ? '<canvas id="waves"></canvas>' : ''}<div class="lg-stage"><div class="pass" id="pass"><div class="pass__in">
+        <div class="pass__top"><img src="${MARK}" alt="" />GoatScout<small>2026</small></div>
+        <div class="pass__title">Beta<br>pass</div>${OURS ? '' : `<div class="pass__no">№ ${step > 1 ? '07' : '··'} / 10</div>`}
+        <div class="pass__who">${OURS ? '' : step > 1 ? `<img src="${FACE}" alt="" /><span><b>Yatoro</b><small>${PWD ? 'Бета · TI 2026' : 'Steam · TI 2026'}</small></span>` : '<span class="ph"></span><span><b style="opacity:.35">Твоё имя</b><small>войди, чтобы получить</small></span>'}</div>
+        <div class="pass__bar"><span>${step > 1 ? CODE : '— — — — — —'}</span><i></i></div>
+        <div class="stamp">Допущен</div></div></div></div>
+      <div class="lg-form">${card()}</div>`,
+    waves: () => `<canvas id="waves"></canvas><div class="lg-hero"><img src="${MARK}" alt="" /><h1>Смотри<br>Доту<br><em>иначе</em></h1><p>Матч живьём: перевес, драки, прогнозы и разбор каждого игрока. Первые 10 мест — по приглашению.</p></div><div class="lg-form">${card()}</div>`,
+  }
+
+  let raf = 0, cleanup = () => {}
+  const render = () => {
+    cancelAnimationFrame(raf); cleanup(); cleanup = () => {}
+    root.className = 'lg v-' + V + (STD ? ' is-std' : '') + (WAVES ? ' has-waves' : '') + (OURS ? ' is-ours' : '') + (step === 3 && !REG ? ' is-done' : '')
+    root.innerHTML = view[V]()
+    root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { location.href = '../../ui-pages/schedule-engine.html' }))
+    root.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); step = +b.dataset.go; parent.postMessage({ loginStep: step }, '*'); render() }))
+    if (V === 'led') led(); if (V === 'waves') waves(); if (V === 'pass') { pass(); if (WAVES) { const c0 = cleanup; waves(); const c1 = cleanup; cleanup = () => { c0(); c1() } } }
+  }
+  addEventListener('message', (e) => { if (e.data && e.data.setStep) { step = +e.data.setStep; render() } })
+
+  // LED: текст рисуем на скрытом холсте, берём пиксели сеткой — горящая точка там, где буква; под мышью и бегущей волной — ярче
+  function led() {
+    const c = document.getElementById('led'), x = c.getContext('2d'), W = c.width, H = c.height, G = 8
+    const o = document.createElement('canvas'); o.width = W; o.height = H; const ox = o.getContext('2d')
+    const draw = () => { ox.clearRect(0, 0, W, H); ox.fillStyle = '#fff'; ox.textAlign = 'center'; ox.textBaseline = 'middle'
+      const txt = step === 3 ? 'WELCOME #07' : 'GOATSCOUT'; let fs = 170; ox.font = `900 ${fs}px "Inter Tight"`; while (ox.measureText(txt).width > W - 40) { fs -= 4; ox.font = `900 ${fs}px "Inter Tight"` } ox.fillText(txt, W / 2, H / 2 + 6) }
+    let pts = []
+    const sample = () => { draw(); const d = ox.getImageData(0, 0, W, H).data; pts = []; for (let yy = G / 2; yy < H; yy += G) for (let xx = G / 2; xx < W; xx += G) pts.push([xx, yy, d[(Math.floor(yy) * W + Math.floor(xx)) * 4 + 3] > 120]) }
+    document.fonts.ready.then(sample); sample()
+    let mx = -999, my = -999
+    const mv = (e) => { const r = c.getBoundingClientRect(); mx = (e.clientX - r.left) * W / r.width; my = (e.clientY - r.top) * H / r.height }
+    addEventListener('pointermove', mv); cleanup = () => removeEventListener('pointermove', mv)
+    const t0 = performance.now()
+    const tick = (now) => { const t = (now - t0) / 1000; x.clearRect(0, 0, W, H)
+      for (const [px, py, on] of pts) { const d = Math.hypot(px - mx, py - my), glow = Math.max(0, 1 - d / 160), wave = Math.max(0, 1 - Math.abs(((px / W) - ((t * .25) % 1.4) + .2)) * 6)
+        if (on) { const k = .55 + .45 * Math.max(glow, wave); x.fillStyle = `rgba(${Math.round(123 + 132 * k * glow + 0 * wave)},${Math.round(85 + 100 * k)},${Math.round(232 + 23 * k)},${k})`; x.beginPath(); x.arc(px, py, 2.9, 0, 7); x.fill() }
+        else { x.fillStyle = `rgba(255,255,255,${.04 + .1 * glow})`; x.beginPath(); x.arc(px, py, 1.6, 0, 7); x.fill() } }
+      raf = requestAnimationFrame(tick) }
+    raf = requestAnimationFrame(tick)
+  }
+  // WAVES: брендовый паттерн «waves» — точки растра, размер — две пересекающиеся волны; медленно плывёт
+  function waves() {
+    const c = document.getElementById('waves'), x = c.getContext('2d')
+    const fit = () => { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio }
+    fit(); addEventListener('resize', fit); cleanup = () => removeEventListener('resize', fit)
+    const t0 = performance.now()
+    const tick = (now) => { const t = (now - t0) / 1000, W = c.width, H = c.height, G = 14 * devicePixelRatio
+      x.fillStyle = '#0B0910'; x.fillRect(0, 0, W, H)
+      for (let yy = 0; yy < H + G; yy += G) for (let xx = 0; xx < W + G; xx += G) {
+        const a = Math.sin(xx / W * 6 + t * .6) + Math.sin((xx + yy) / H * 4 - t * .45), v = (a + 2) / 4, r = Math.pow(v, 2.2) * G * .48
+        // под заголовком (левая треть, середина) паттерн гаснет — текст читается; ярче к правому нижнему углу
+        const dx = xx / W - .22, dy = yy / H - .5, fade = Math.min(1, Math.max(.06, Math.hypot(dx * 1.6, dy) * 1.5 - .15))
+        x.fillStyle = v > .82 ? `rgba(255,90,31,${.9 * fade})` : `rgba(123,85,232,${(.25 + .6 * v) * fade})`
+        x.beginPath(); x.arc(xx, yy, r, 0, 7); x.fill() }
+      raf = requestAnimationFrame(tick) }
+    raf = requestAnimationFrame(tick)
+  }
+  // PASS: карта наклоняется за мышью, блик едет
+  function pass() {
+    const p = document.getElementById('pass'); if (!p) return
+    const mv = (e) => { const r = p.getBoundingClientRect(), cl = (v) => Math.max(-.5, Math.min(.5, v)), kx = cl((e.clientX - r.left) / r.width - .5), ky = cl((e.clientY - r.top) / r.height - .5)
+      p.style.transform = `rotateY(${kx * 18}deg) rotateX(${-ky * 14}deg)`; p.style.setProperty('--mx', (kx + .5) * 100 + '%'); p.style.setProperty('--my', (ky + .5) * 100 + '%') }
+    addEventListener('pointermove', mv); cleanup = () => removeEventListener('pointermove', mv)
+  }
+  render()
+})()
+</script>
+</body></html>

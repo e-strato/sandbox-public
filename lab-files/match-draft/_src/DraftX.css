@@ -1,0 +1,195 @@
+/* v4 «Микс v3 и v2» — драфт на месте графика. Поле растёт по содержимому (на драфте графика нет — не обрезаем список героев) */
+.map:has(.drx) { height: auto !important; }
+.map:has(.drx) .map__stage { height: auto; min-height: 0; }   /* на телефоне у поля своя высота 360 — драфт выше, строка игроков наезжала */
+.map:has(.drx) .map__graph { display: none; }
+.map:has(.drx) .map__draft { position: relative; inset: auto; }
+
+.drx { --rad: var(--c-radiant); --dire: var(--c-dire); padding: var(--space-12) var(--space-12) var(--space-16); color: var(--c-text); font: var(--type-body-1); }
+.drx-in { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-12); max-width: 1040px; margin: 0 auto; }
+
+/* перевес по драфту — строка сверху, чуть меньше, чем в v2 (24 → 20) */
+.drx-bar { display: flex; height: 20px; border-radius: 6px; overflow: hidden; background: var(--dire); }
+.drx-bar > i { display: flex; align-items: center; background: var(--rad); transition: width .8s var(--ease-emph); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.drx-bar > span { flex: 1; display: flex; align-items: center; justify-content: flex-end; }
+.drx-bar b { padding: 0 var(--space-8); color: #fff; font: 600 12px/1 var(--font-mono); white-space: nowrap; }
+
+/* кто ходит — одна строка */
+.drx-st { display: flex; align-items: center; justify-content: center; gap: var(--space-6); height: 20px; margin: 0; color: var(--c-text-2); font: var(--type-body-1); }
+.drx-st b { color: var(--c-text); font-weight: 600; }
+
+/* две команды, у каждой свой блок; Dire — зеркально (первый пик у центра) */
+.drx-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+.drx-t { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; padding: var(--space-10) var(--space-12) var(--space-12); border-radius: var(--radius-12); background: color-mix(in srgb, var(--c-text) 3%, transparent); transition: background .3s; }
+.drx-t.is-on { background: color-mix(in srgb, var(--c-text) 6%, transparent); }
+.drx-t__hd { display: flex; align-items: center; gap: var(--space-8); min-width: 0; height: 24px; }
+.drx-t__hd > b { min-width: 0; overflow: hidden; font: var(--type-body-2-strong, 600 14px/20px var(--font-sans)); white-space: nowrap; text-overflow: ellipsis; }
+.drx-side { flex: none; padding: 1px 6px; border-radius: var(--radius-4); font: 600 11px/16px var(--font-sans); }
+.drx-t--rad .drx-side { background: color-mix(in srgb, var(--rad) 22%, transparent); color: var(--rad); }
+.drx-t--dire .drx-side { background: color-mix(in srgb, var(--dire) 22%, transparent); color: var(--dire); }
+.drx-res { flex: none; margin-left: auto; color: var(--c-text-3); font: var(--num-caption-1, 500 12px/16px var(--font-mono)); }
+.drx-res.is-on { color: var(--w-gold); }
+.drx-t--dire .drx-t__hd { flex-direction: row-reverse; }
+.drx-t--dire .drx-res { margin: 0 auto 0 0; }
+
+.drx-pk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); }
+.drx-bn { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-4); }
+.drx-t--dire :is(.drx-pk, .drx-bn) { direction: rtl; }
+.drx-s { display: flex; flex-direction: column; gap: 3px; min-width: 0; direction: ltr; }
+
+/* картинка слота: пусто — номер; сделан — герой; текущий — рамка и время хода */
+.drx-s__img { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; background: color-mix(in srgb, var(--c-text) 4%, transparent) center / cover no-repeat; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-text) 8%, transparent); }
+.drx-s--bn .drx-s__img { border-radius: 4px; }
+/* бан серым — смешением фона, не filter: иначе серел и номер в уголке */
+.drx-s--bn.is-in .drx-s__img { background-color: #4a4a50; background-blend-mode: luminosity; }
+.drx-s--bn.is-in .drx-s__img::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgb(0 0 0 / .35); }
+.drx-s__n { z-index: 1; }
+.drx-s.is-in .drx-s__img { box-shadow: none; animation: drx-in var(--dur-350) ease-out; }
+.drx-s.is-now .drx-s__img { box-shadow: inset 0 0 0 2px var(--c-text); animation: drx-pulse 1.2s ease-in-out infinite; }
+@keyframes drx-in { from { opacity: 0; transform: scale(.9); } }
+@keyframes drx-pulse { 50% { background-color: color-mix(in srgb, var(--c-text) 12%, transparent); } }
+
+/* номер хода — в уголке, без «#»; у пика — плашкой цвета стороны */
+.drx-s__n { position: absolute; top: 3px; left: 3px; min-width: 14px; padding: 0 3px; border-radius: 3px; background: rgb(0 0 0 / .55); color: var(--c-text-2); font: 600 10px/14px var(--font-mono); text-align: center; }
+.drx-s--pk.is-in .drx-s__n { color: #fff; }
+.drx-t--rad .drx-s--pk.is-in .drx-s__n { background: var(--rad); }
+.drx-t--dire .drx-s--pk.is-in .drx-s__n { background: var(--dire); }
+.drx-s.is-now .drx-s__n { color: var(--c-text); }
+.drx-s--bn .drx-s__n { top: 2px; left: 2px; min-width: 12px; padding: 0 2px; font-size: 9px; line-height: 12px; }
+
+/* время хода — в ячейке; резерв — оранжевым */
+.drx-tm { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.drx-tm b { font: 600 16px/1 var(--font-mono); }
+.drx-s--bn .drx-tm b { font-size: 12px; }
+.drx-tm small { color: var(--w-gold); font: 500 10px/12px var(--font-sans); }
+.drx-tm.is-res b { color: var(--w-gold); }
+.drx-s--bn .drx-tm small { display: none; }
+.drx-s__auto { position: absolute; right: 3px; bottom: 3px; padding: 0 4px; border-radius: 3px; background: rgb(0 0 0 / .7); color: var(--w-gold); font: 600 10px/14px var(--font-sans); font-style: normal; }
+
+/* плашка позиций под героем: возможные — значками, самая вероятная цветом; позиция ясна (≥ 90 %) — значок и название */
+.drx-s__role { display: flex; align-items: center; justify-content: center; gap: 4px; height: 20px; border-radius: 4px; background: color-mix(in srgb, var(--c-text) 4%, transparent); color: var(--c-text-3); }
+.drx-r { display: inline-flex; align-items: center; gap: 4px; opacity: .55; }
+.drx-r.is-top { opacity: 1; }
+.drx-r.is-sure { opacity: 1; color: var(--c-text); font: 500 11px/14px var(--font-sans); white-space: nowrap; }
+/* плюс-минус перевеса — под карточкой */
+.drx-s__d { height: 14px; font: 600 11px/14px var(--font-mono); text-align: center; }
+.drx-s__d .is-up { color: var(--c-success); } .drx-s__d .is-down { color: var(--c-danger); }
+
+/* все герои значками: бан — серым и тусклее, пик — рамкой цвета стороны */
+.drx-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; padding-top: var(--space-12); border-top: 1px solid var(--c-border); }
+.drx-h { position: relative; display: block; border-radius: var(--radius-8); transition: opacity .3s; }
+.drx-h .hero-icon > img { border-radius: 5px; }
+.drx-h.is-bn { opacity: .35; }
+.drx-h.is-pk::after { content: ''; position: absolute; inset: -1px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--rad); }
+.drx-h.is-pk.is-dire::after { box-shadow: inset 0 0 0 2px var(--dire); }
+
+@media (prefers-reduced-motion: reduce) { .drx-s__img, .drx-bar > i { animation: none !important; transition: none; } }
+
+/* узко (телефон): команды одна под другой, Dire — как Radiant */
+@container (max-width: 640px) {
+  .drx-row { grid-template-columns: minmax(0, 1fr); }
+  .drx-t--dire :is(.drx-pk, .drx-bn) { direction: ltr; }
+  .drx-t--dire .drx-t__hd { flex-direction: row; }
+  .drx-t--dire .drx-res { margin: 0 0 0 auto; }
+  .drx-pool { gap: 2px; }
+  /* ячейка узкая — время ниже номера и мельче, не наезжает */
+  .drx-tm { padding-top: 12px; }
+  .drx-tm b { font-size: 13px; }
+}
+
+/* v5 — вспышка в списке героев: только что пикнутый / забаненный герой ~1,2 с крупнее и со светом (пик — цвет стороны, бан — белый), потом — в своё состояние */
+.drx-h.is-new { z-index: 1; animation: drx-flash 1.2s var(--ease-emph, ease-out) both; }
+.drx-h.is-new.is-bn .hero-icon--ban > img { animation: drx-flash-gray 1.2s ease-out both; }
+.drx-h.is-new::before { content: ''; position: absolute; inset: -6px; border-radius: 10px; pointer-events: none; animation: drx-glow 1.2s ease-out both; --glow: var(--c-text); }
+.drx-h.is-new.is-rad::before { --glow: var(--rad); }
+.drx-h.is-new.is-dire::before { --glow: var(--dire); }
+@keyframes drx-flash { 0% { transform: scale(1); opacity: 1; } 18% { transform: scale(1.9); opacity: 1; } 55% { transform: scale(1.6); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes drx-flash-gray { 0%, 45% { filter: none; } 100% { filter: grayscale(1) brightness(.75); } }
+@keyframes drx-glow { 0% { box-shadow: 0 0 0 0 var(--glow); opacity: 0; } 18% { box-shadow: 0 0 0 3px var(--glow), 0 0 18px 6px var(--glow); opacity: 1; } 100% { box-shadow: 0 0 0 3px var(--glow), 0 0 24px 10px var(--glow); opacity: 0; } }
+/* бан: пока вспыхивает — не тусклый, гаснет к концу */
+.drx-h.is-new.is-bn { animation: drx-flash 1.2s var(--ease-emph, ease-out) both, drx-dim 1.2s ease-out both; }
+@keyframes drx-dim { 0%, 45% { opacity: 1; } 100% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .drx-h.is-new, .drx-h.is-new::before, .drx-h.is-new img { animation: none !important; } }
+
+/* v6 — список героев: все серые; пик — цветной с рамкой цвета стороны; бан — серый с красным крестом */
+.drx-pool--grey .drx-h .hero-icon > img { filter: grayscale(1) brightness(.6); transition: filter .4s; }
+.drx-pool--grey .drx-h.is-pk .hero-icon > img { filter: none; }
+.drx-pool--grey .drx-h.is-bn { opacity: 1; }
+.drx-pool--grey .drx-h.is-bn .hero-icon > img { filter: grayscale(1) brightness(.45); }
+.drx-pool--grey .drx-h.is-bn::after { content: ''; position: absolute; inset: 2px; pointer-events: none;
+  background: linear-gradient(45deg, transparent calc(50% - 1.25px), var(--c-danger) calc(50% - 1.25px), var(--c-danger) calc(50% + 1.25px), transparent calc(50% + 1.25px)),
+              linear-gradient(-45deg, transparent calc(50% - 1.25px), var(--c-danger) calc(50% - 1.25px), var(--c-danger) calc(50% + 1.25px), transparent calc(50% + 1.25px)); }
+/* вспышка: пик — из серого в цвет; бан — в цвете на миг, потом серый с крестом; не тускнеет */
+.drx-pool--grey .drx-h.is-new.is-bn { animation: drx-flash 1.2s var(--ease-emph, ease-out) both; }
+.drx-pool--grey .drx-h.is-new.is-bn .hero-icon--ban > img { animation: drx-flash-gray6 1.2s ease-out both; }
+.drx-pool--grey .drx-h.is-new.is-bn::after { animation: drx-cross 1.2s ease-out both; }
+@keyframes drx-flash-gray6 { 0%, 45% { filter: none; } 100% { filter: grayscale(1) brightness(.45); } }
+@keyframes drx-cross { 0%, 40% { opacity: 0; transform: scale(1.4); } 70%, 100% { opacity: 1; transform: none; } }
+
+/* v7 — номер хода всегда чёрный, текст белый (и у пика, и у бана, и у пустого слота) */
+.drx--v7 .drx-s__n, .drx--v7 .drx-t--rad .drx-s--pk.is-in .drx-s__n, .drx--v7 .drx-t--dire .drx-s--pk.is-in .drx-s__n { background: #000; color: #fff; }
+/* крест бана — фиолетовый (бренд) или чёрный */
+.drx--cross-violet .drx-pool--grey .drx-h.is-bn::after { --x: var(--c-brand); }
+.drx--cross-black .drx-pool--grey .drx-h.is-bn::after { --x: #000; }
+.drx--v7 .drx-pool--grey .drx-h.is-bn::after {
+  background: linear-gradient(45deg, transparent calc(50% - 1.5px), var(--x) calc(50% - 1.5px), var(--x) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+              linear-gradient(-45deg, transparent calc(50% - 1.5px), var(--x) calc(50% - 1.5px), var(--x) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+
+/* v8 — крест бана белый */
+.drx--cross-white .drx-pool--grey .drx-h.is-bn::after { --x: #fff; }
+
+/* v10 — график перевеса сверху, неактивный; драфт — под ним; драфт готов — драфт уходит вниз, график оживает */
+.map:has(.drx--v10) .map__stage { display: flex; flex-direction: column; }
+.map:has(.drx--v10) .map__graph { display: block; position: relative; height: 240px; flex: none; visibility: visible; opacity: .3; filter: grayscale(1); pointer-events: none; transition: opacity .6s, filter .6s, height .6s var(--ease-emph, ease); }
+.map:has(.drx--v10) .map__graph::after { content: 'График перевеса — начнётся после драфта'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--c-text); font: 600 14px/20px var(--font-sans); }
+.map:has(.drx--v10) .map__draft { max-height: 1400px; overflow: hidden; transition: max-height .8s var(--ease-emph, ease), opacity .6s, transform .8s var(--ease-emph, ease); }
+.map:has(.drx--v10.is-closed) .map__draft { max-height: 0; opacity: 0; transform: translateY(40px); }
+.map:has(.drx--v10.is-closed) .map__graph { height: 420px; opacity: 1; filter: none; pointer-events: auto; }
+.map:has(.drx--v10.is-closed) .map__graph::after { content: none; }
+@media (prefers-reduced-motion: reduce) { .map:has(.drx--v10) :is(.map__graph, .map__draft) { transition: none; } }
+
+/* v11 — графика во время драфта нет: сверху блок команд, под ним драфт. Драфт готов — блок команд уезжает на своё место вниз,
+   драфт уходит вниз и пропадает, график приезжает сверху (View Transitions: у каждого блока своё имя) */
+.map:has(.drx--v11:not(.is-closed)) .map-teams { order: -1; margin-bottom: var(--space-12); }
+.map:has(.drx--v11.is-closed) .map__draft { display: none; }
+.map:has(.drx--v11.is-closed) .map__graph { display: block; visibility: visible; height: 420px; }
+.map:has(.drx--v11) .map-teams { view-transition-name: drx-teams; }
+.map:has(.drx--v11) .map__graph { view-transition-name: drx-graph; }
+.map:has(.drx--v11) .map__draft { view-transition-name: drx-draft; }
+::view-transition-group(drx-teams) { animation-duration: .8s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-new(drx-graph) { animation: drx-graph-in .8s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-old(drx-draft) { animation: drx-draft-out .6s cubic-bezier(.4, 0, 1, 1) both; }
+@keyframes drx-graph-in { from { opacity: 0; transform: translateY(-60%); } }
+@keyframes drx-draft-out { to { opacity: 0; transform: translateY(70%); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-new(*), ::view-transition-old(*) { animation: none !important; } }
+
+/* v12 — по очереди: плашка «Герои выбраны» → герои у игроков → место под график раскрывается сверху, всё ниже опускается одним куском → график проявляется */
+.map:has(.drx--v12) .map__stage { display: contents; }
+.map:has(.drx--v12) .map__graph { order: -2; display: block; visibility: visible; flex: none; height: 0; opacity: 0; overflow: hidden; pointer-events: none;
+  transition: height 1s cubic-bezier(.2, .8, .2, 1), opacity .8s ease; }
+.map:has(.drx--v12) .map-teams { order: -1; }
+.map:has(.drx--v12) .map__draft { order: 0; margin-top: var(--space-12); transition: opacity .8s ease; }
+.map:has(.drx--v12:is([data-ph="open"], [data-ph="graph"], [data-ph="end"])) .map__graph { height: 420px; }
+.map:has(.drx--v12:is([data-ph="graph"], [data-ph="end"])) .map__graph { opacity: 1; pointer-events: auto; }
+.map:has(.drx--v12:is([data-ph="graph"], [data-ph="end"])) .map__draft { opacity: 0; }
+.map:has(.drx--v12[data-ph="end"]) .map__draft { display: none; }
+/* плашка «Герои выбраны» — по центру над пиками */
+.drx--v12 .drx-row { position: relative; }
+.drx-done { position: absolute; left: 50%; top: 50%; z-index: 2; display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-20, 20px); border-radius: var(--radius-12);
+  background: var(--c-surface); box-shadow: 0 0 0 1px var(--c-border), 0 12px 40px rgb(0 0 0 / .6); color: var(--c-text); font: 600 16px/20px var(--font-sans); white-space: nowrap;
+  opacity: 0; transform: translate(-50%, -50%) scale(.92); pointer-events: none; transition: opacity .35s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.drx-done svg { color: var(--c-success); }
+.drx-done.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@media (prefers-reduced-motion: reduce) { .map:has(.drx--v12) :is(.map__graph, .map__draft), .drx-done { transition: none; } }
+
+/* v13 — «Герои выбраны» большой плашкой на месте списка героев: список гаснет, плашка проявляется поверх — высота не меняется */
+.drx-poolbox { position: relative; }
+.drx-poolbox .drx-pool { transition: opacity .4s ease; }
+.drx-poolbox.is-done .drx-pool { opacity: 0; }
+.drx-ready { position: absolute; inset: var(--space-12) 0 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: var(--space-12); border-radius: var(--radius-12);
+  background: color-mix(in srgb, var(--c-success) 10%, var(--c-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-success) 35%, transparent);
+  color: var(--c-text); font: 600 22px/28px var(--font-sans); opacity: 0; transform: scale(.97); pointer-events: none; transition: opacity .4s ease, transform .4s cubic-bezier(.2, .8, .2, 1); }
+.drx-ready svg { color: var(--c-success); }
+.drx-poolbox.is-done .drx-ready { opacity: 1; transform: none; }
+/* без рывка в конце: драфт не выдёргивается (display: none сбрасывал прокрутку на 6 px), а схлопывается после того, как погас */
+.map:has(.drx--v13) .map__draft { max-height: 1400px; overflow: hidden; transition: opacity .8s ease, max-height .6s ease, margin .6s ease; }
+.map:has(.drx--v13[data-ph="end"]) .map__draft { display: block; max-height: 0; margin-top: 0; }

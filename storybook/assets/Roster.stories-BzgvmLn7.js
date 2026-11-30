@@ -1,0 +1,11 @@
+import{j as t}from"./iframe-DlOTT7ss.js";import{t as m}from"./storyArgs-BiPsi_La.js";import{R as p}from"./Roster-COVAiCTo.js";import"./preload-helper-PPVm8Dsz.js";import"./WidgetStatus-BSDC_Xpk.js";import"./index-BP7_22us.js";import"./Button-D6msvyv2.js";import"./Icon-BabHLFDd.js";import"./EmptyState-DMH-hs6d.js";import"./Skeleton-CgidvkaV.js";import"./db-C0JPCiI4.js";import"./teams-CPE0wjd3.js";import"./state-13-6MXCF.js";import"./Widget-B5-IpBn-.js";import"./PlayerPhoto-DyEE2JGw.js";import"./EntityTag-upRNCu6Z.js";import"./Table-rK-GttwS.js";/* empty css              */import"./Cell-ehiRE_kU.js";import"./Flag-CDaeo3Kx.js";import"./HeroIcon-aQMS4JMq.js";import"./Position-BRHVAZNN.js";import"./PosIcon-CLQrzgFd.js";import"./TeamLogo-Cjvj3cIX.js";import"./Tooltip-CErrOUHa.js";import"./index-CI-K5e1B.js";import"./format-foynSphd.js";/* empty css             */import"./HeadCell-DyW4qBVj.js";import"./Row-3Nt5Ntl4.js";import"./Segment-Cblb2MmP.js";import"./Participants-DYJV1Hsy.js";import"./TableFilter-Bj-I8DuM.js";import"./Popover-DJWvDWo2.js";import"./RosterRow-ClEOpe47.js";/* empty css                     */import"./RoleIcon-BR_Bj8Pp.js";import"./TableTools-CguWJRVN.js";const{tour:i}=m,M={title:"Движок/Турнир/Участники/Roster v5",component:p,parameters:{layout:"fullscreen",docs:{description:{component:"«Участники» движка v5 — у игрока медаль ранга с местом в рейтинге Valve (лаба roster-medals v6). Было v4 — группа «Игрок · Паб · Про» на позицию, значки ролей как в Доте, фокус при наведении (лаба tour-roster v15, созвон 25.11: 108-1 … 111-4). Стоит на странице турнира v6."}}},decorators:[e=>t.jsx("div",{style:{padding:20},children:t.jsx("div",{style:{width:1040},children:t.jsx(e,{})})})],argTypes:{tour:i}},r={name:"TI 2026",args:{tour:"ti"}},o={name:"Universe Ep. 7",args:{tour:"ep7"}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  name: 'TI 2026',
+  args: {
+    tour: 'ti'
+  }
+}`,...r.parameters?.docs?.source}}};o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: 'Universe Ep. 7',
+  args: {
+    tour: 'ep7'
+  }
+}`,...o.parameters?.docs?.source}}};const N=["TI","Universe"];export{r as TI,o as Universe,N as __namedExportsOrder,M as default};

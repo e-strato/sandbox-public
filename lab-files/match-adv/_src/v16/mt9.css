@@ -1,0 +1,63 @@
+/* Лаба match-adv v16 (как v13) (как v11 + цифры моноширинным) · v11 (как v10 + перевес золотым) · v10 (поверх v9: «U» справа, перевес по центру, ники крупнее, отступы шапки вкладок) · было v9 — блок команд под графиком (созвон 30.11, задачи 171-4 … 178-11). От v7 «Фраги счётом». */
+/* 175-8: герои ближе к краю (поле блока меньше); колонки Gold · Kills · Kills · Gold */
+.map-teams.mt9 { --mtm-cols: repeat(5, minmax(0, 1fr)) 84px 48px 48px 84px repeat(5, minmax(0, 1fr)); padding-left: var(--space-4); padding-right: var(--space-4); }
+.mt9__hd { grid-template-columns: 1fr 1fr; padding: 0 var(--space-8) var(--space-8); }
+.mt9 .mtm__cols > .mtm__lb:not(.mtm__lb--hr) { font: var(--type-caption-2); letter-spacing: .02em; }
+/* 175-8: фраги и перевес — один размер (16, моно); разделители — между героями, перевесом и фрагами */
+.mt9 .mtm__row > .mt9__n { font: 600 16px/1 var(--font-mono); color: var(--c-text-3); }
+.mt9 .mtm__row > .mt9__n.is-more { color: var(--c-text); }
+.mt9 .mtm__row > .mt9__n + .mt9__n::before { font-size: 14px; transform: translateY(-50%); }
+.mt9 .mt9__adv { position: relative; align-self: stretch; font-size: 16px; border-left: 1px solid var(--c-border); border-right: 1px solid var(--c-border); }
+.mt9 .mt9__adv.adv4--dire { border-left: 1px solid var(--c-border); }
+.mt9 .mtm__row > .mt9__adv.adv4--radiant + .mt9__n { border-left: 0; }
+/* 175-8: тик золота — фон ячейки перевеса вспыхивает золотом и гаснет, без рамки */
+.mt9__pulse { position: absolute; inset: 0; background: color-mix(in srgb, var(--c-gold) 14%, transparent); opacity: 0; animation: mt9-pulse 1.1s ease-out; pointer-events: none; }
+@keyframes mt9-pulse { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+.mt9 .adv4__v { position: relative; }
+
+/* герой: под иконкой ник, K/D/A (до карты — два рейтинга), линия — одним шрифтом подписи */
+.mt9__h { gap: var(--space-4); padding: var(--space-4) 0; }
+.mt9__hx { gap: 1px; }
+.mt9__hx .map-teams__k, .mt9__rt, .mt9__ln { font: var(--num-tag); font-size: 11px; line-height: 14px; white-space: nowrap; }
+.mt9__rt { display: inline-flex; gap: var(--space-6); color: var(--c-text-2); }
+.mt9__rt > span + span { color: var(--c-text-3); }
+.mt9__ln { font-weight: 600; }
+
+/* 172-5: позиция светофором — цифра в углу: зелёная подтверждена, жёлтая расхождение, красная по остатку */
+.mt9__ic { position: relative; display: inline-flex; }
+.mt9__ic.is-ok .hero-icon__pos { color: #3dd68c; }
+.mt9__ic.is-warn .hero-icon__pos { color: #f5c542; }
+.mt9__ic.is-bad .hero-icon__pos { color: #ff6369; }
+.mt9__roster { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; font: 700 10px/1 var(--font-sans); }
+.mt9__roster.is-ok { color: #3dd68c; background: color-mix(in srgb, #3dd68c 16%, transparent); }
+.mt9__roster.is-no { color: #f5c542; background: color-mix(in srgb, #f5c542 16%, transparent); }
+.mt9__tl { display: inline-flex; align-items: center; gap: var(--space-4); }
+.mtm__tm--dire .mt9__tl { flex-direction: row-reverse; }
+
+/* 176-9: ульта готова — маленькая «U» в правом верхнем углу иконки (v10: была слева) */
+.mt9__ult { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; width: 13px; height: 13px; border-radius: 4px; background: #0c0c0e; box-shadow: 0 0 0 1px #8b7cff; color: #b3a8ff; font: 700 9px/1 var(--font-sans); }
+
+/* 178-11: погиб — иконка прозрачнее, поверх череп, в углу вместо позиции — секунды до возрождения */
+.is-dead9 .hero-icon > img { opacity: .3; filter: grayscale(1); }
+.mt9__skull { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); color: var(--c-text); opacity: .9; pointer-events: none; }
+.mt9__ic.is-resp .hero-icon__pos { color: #ff6369; }
+.is-dead9 .mt9__hx { opacity: .6; }
+
+@media (max-width: 799px) {
+  .map-teams.mt9 { --mtm-cols: repeat(5, minmax(0, 1fr)) 52px 28px 28px 52px repeat(5, minmax(0, 1fr)); }
+  .mt9 .mt9__adv, .mt9 .mtm__row > .mt9__n { font-size: 12px; }
+}
+
+/* v10: перевес — число по центру ячейки (в v9 уезжало в левый верхний угол) */
+.mt9 .mtm__row > .mt9__adv { display: flex; align-items: center; justify-content: center; }
+.mt9__pulse { background: color-mix(in srgb, var(--c-gold) 9%, transparent); }
+/* v10: ники игроков крупнее */
+.mt9__hx .etag__name, .mt9__hx .map-teams__n { font-size: 13px; line-height: 16px; }
+/* v10: вкладки серии и кнопки графика — одинаковый отступ от краёв со всех сторон (12) */
+.mpage--engine .mpage__main > .match-header { margin: 0; padding: var(--space-12); }
+/* v11: перевес у ведущей — золотым (в v9–v10 стал белым: правила лабы adv.css в эту сборку не попали) */
+.mt9 .mtm__row > .mt9__adv { color: var(--c-text-3); }
+.mt9 .mtm__row > .mt9__adv.is-lead { color: var(--c-gold); }
+/* v12: все цифры блока — моноширинным с цифрами равной ширины: отсчёт возрождения, позиция, K/D/A, проценты, рейтинги, фраги, перевес — не прыгают */
+.mt9 .hero-icon__pos, .mt9 .map-teams__k, .mt9 .kda, .mt9__ln, .mt9__rt, .mt9 .mt9__n, .mt9 .mt9__adv, .mt9 .map-teams__od { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.mt9 .hero-icon__pos { min-width: 16px; font-weight: 600; }

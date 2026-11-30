@@ -1,0 +1,132 @@
+/* Лаба matches-filter v1: строка фильтра — [игры логотипами] [лента идущих турниров] [Турниры ▾] [Live · Скоро · Итоги] */
+.mf-row { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+/* выбранная кнопка (игра, турнир) — светлее, как в ленте TourFilter; у игр можно несколько */
+.mf .mf-games .segment__btn.is-on, .mf .mf-rib .segment__btn.is-on { border: 1px solid transparent; background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box, linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .07)) border-box; }
+.mf .mf-games { flex: none; }
+.mf .mf-games .segment__btn { width: 36px; padding: 0; }
+.mf .mf-games .segment__btn:not(.is-on) > * { opacity: .4; filter: grayscale(1); transition: opacity var(--dur-250); }
+.mf .mf-games .segment__btn:not(.is-on):hover > * { opacity: .75; }
+/* лента — плотно: кнопка по содержимому (лого + тир), не растягивается; не влезает — листается вбок */
+.mf .mf-rib { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.mf .mf-rib::-webkit-scrollbar { display: none; }
+.mf .mf-rib > .segment__btn { flex: none; gap: var(--space-4); padding: 0 var(--space-6); }
+.mf .mf-rib > .segment__btn:first-child { padding: 0 var(--space-10); }
+.mf-rib__lg { display: inline-grid; place-items: center; width: 20px; height: 20px; }
+.mf-rib__lg img { width: 20px; height: 20px; object-fit: contain; }
+.mf-tier { font: var(--num-tag); font-size: var(--fs-micro); line-height: 1; color: var(--c-text-3, var(--c-text-2)); }
+.mf-tier--1 { color: var(--c-brand); }
+/* «Турниры ▾» — кнопка как выбор игры в шапке */
+.mf-tp { flex: none; display: inline-flex; align-items: center; gap: var(--space-6); height: 30px; padding: 0 var(--space-8) 0 var(--space-12); border: 0; border-radius: var(--radius-8); background: var(--c-control); color: var(--c-text); font: var(--type-caption-1-medium); cursor: pointer; }
+.mf-tp small { color: var(--c-text-2); font-variant-numeric: tabular-nums; }
+.mf-tp:hover { background: color-mix(in srgb, var(--c-text) 10%, var(--c-control)); }
+.popover.mf-pop { width: 320px; max-height: 420px; overflow-y: auto; padding: var(--space-6); }
+.mf-menu__h { display: flex; align-items: center; justify-content: space-between; padding: var(--space-6) var(--space-8); }
+.mf-menu__h b { font: var(--type-caption-1-medium); color: var(--c-text); }
+.mf-menu__all { padding: 0; border: 0; background: none; color: var(--c-text-2); font: var(--type-caption-1); cursor: pointer; }
+.mf-menu__all:hover { color: var(--c-text); }
+.mf-menu__g + .mf-menu__g { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--w-line, rgba(255, 255, 255, .06)); }
+.mf-menu__gh { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-8) var(--space-2); color: var(--c-text-2); font: var(--type-caption-1); }
+.mf-menu__i { display: flex; align-items: center; gap: var(--space-8); width: 100%; height: 34px; padding: 0 var(--space-8); border: 0; border-radius: var(--radius-6); background: none; color: var(--c-text); font: var(--type-body-2); text-align: left; cursor: pointer; }
+.mf-menu__i:hover { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.mf-menu__i img { flex: none; width: 20px; height: 20px; object-fit: contain; }
+.mf-menu__n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mf-ck { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: var(--radius-4); box-shadow: inset 0 0 0 1.5px var(--c-text-2); color: var(--c-on-brand); }
+.mf-ck.is-on { background: var(--c-text); box-shadow: none; color: var(--w-page, #000); }
+.mf-menu__e { margin: 0; padding: var(--space-8); color: var(--c-text-2); font: var(--type-caption-1); }
+@media (max-width: 799px) {
+  .mf-row { flex-wrap: wrap; gap: var(--space-8); }
+  .mf .mf-rib { order: 3; flex-basis: 100%; }
+}
+
+/* v2–v4 (пачка 30.11 №1) */
+/* #1 значки игр — цветом игры (Dota 2 красный, CS2 оранжевый, LoL золотой — как цвета турниров в календаре); выключенная — серая */
+.mf-g--dota2 { --gc: #e8412d; } .mf-g--cs2 { --gc: #f29b1f; } .mf-g--lol { --gc: #c8a24a; }
+.mf .mf-games .segment__btn.is-on .game-ic, .mf-gc.game-ic { background: var(--gc); }
+.mf .mf-games .segment__btn:not(.is-on) > * { opacity: .35; filter: none; }
+/* #2 лента: hug — по содержимому, «Турниры» и вкладки прижаты вправо; max — по содержимому, но не шире 480, дальше листается с тенью; name — лого + название + тир */
+.mf .mf-rib.mf-rib--hug, .mf .mf-rib.mf-rib--name { flex: 0 1 auto; }
+.mf .mf-rib.mf-rib--max { flex: 0 1 auto; max-width: 480px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+.mf-row > .mf-tp { margin-left: auto; }
+.mf-rib__n { max-width: 140px; overflow: hidden; text-overflow: ellipsis; color: inherit; }
+.mf .mf-rib--name > .segment__btn { gap: var(--space-6); padding: 0 var(--space-8) 0 var(--space-6); }
+/* #3 правая колонка 360 — вровень с фильтром, липнет под шапкой */
+.mf-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--layout-col-gap, var(--space-12)); align-items: start; margin: 0 var(--space-32); }
+.mf-col { min-width: 0; }
+.mf .mf-col .sp6-fl, .mf .mf-col .spage__main { margin-inline: 0; }
+.mf-aside { position: sticky; top: calc(var(--site-head-h, 92px) + var(--layout-widget-gap, 12px)); display: flex; flex-direction: column; gap: var(--layout-widget-gap, 12px); margin-top: var(--layout-widget-gap, 12px); }
+.mf-now { display: flex; flex-direction: column; gap: var(--space-8); }
+.mf-now__gh { display: flex; align-items: center; gap: var(--space-6); padding: 0 0 var(--space-2); color: var(--c-text-2); font: var(--type-caption-1); }
+.mf-now__gh small { margin-left: auto; }
+.mf-now__i { display: flex; align-items: center; gap: var(--space-8); height: 32px; }
+.mf-now__i img { flex: none; width: 20px; height: 20px; object-fit: contain; }
+.mf-now__n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-body-2); color: var(--c-text); }
+@media (max-width: 1099px) { .mf-cols { grid-template-columns: minmax(0, 1fr); } .mf-aside { position: static; } }
+@media (max-width: 799px) { .mf-cols { margin-inline: var(--space-16); } }
+
+/* v5 (дирижёр 30.11 по v2–v4) */
+/* игра — сегмент с переезжающей подложкой; цветной — только выбранный значок, остальные — цветом текста кнопки */
+.mf .mf-games .segment__btn { width: auto; min-width: 36px; padding: 0 var(--space-10); }
+.mf-gi { display: inline-grid; place-items: center; width: 18px; height: 18px; }
+.mf .mf-games .segment__btn.is-on .mf-gi .game-ic { background: var(--gc); }
+.mf .mf-games .segment__btn:not(.is-on) > * { opacity: 1; }
+.mf .mf-games .segment__btn.is-on { border: 0; background: none; }
+/* тир — квадратиком в конце кнопки: 16 × 16, цифра; T1 — цветом бренда */
+.mf-tier { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: var(--radius-4); background: var(--w-muted); color: var(--c-text-2); font: var(--num-tag); font-size: var(--fs-micro); line-height: 1; }
+.mf-tier--1 { background: var(--c-brand); color: var(--c-on-brand); }
+/* «Турниры ▾» — высотой как сегменты рядом */
+.mf-tp { height: 34px; border-radius: var(--radius-10); }
+/* правая колонка — пустой виджет-заглушка */
+.mf-stub { min-height: 320px; }
+
+/* v6 (дирижёр 30.11 по v5) */
+/* значки игр двумя цветами бренда: CS2 — оранжевый и синий, LoL — золото светлое и тёмное */
+.mf-g--cs2 { --gc: linear-gradient(135deg, #de9b35 45%, #5d79ae 55%); } .mf-g--lol { --gc: linear-gradient(160deg, #f0e6d2, #c8aa6e 45%, #785a28); }
+/* шестерёнка турниров — как у таблиц, по высоте строки 34 */
+.mf-set { flex: none; margin-left: auto; display: inline-flex; }
+.mf-set .tt-btn { width: 34px; height: 34px; }
+/* Live · Скоро · Итоги — подпись и число по центру кусочка */
+.mf .sp6-tabs .sbar2__t small { min-width: 0; text-align: center; }
+
+/* v7 (дирижёр 30.11 по v6) */
+/* Live · Скоро · Итоги — ширина постоянная (под «Итоги 999»), всё по центру: при переключении и смене чисел не прыгает */
+.mf .sp6-tabs .segment__btn { width: 92px; padding: 0; justify-content: center; }
+/* тир — «T1» текстом; T1 — тусклым фиолетовым, остальные — серым */
+.mf-tier { width: auto; min-width: 20px; padding: 0 4px; box-sizing: border-box; }
+.mf-tier--1 { background: color-mix(in srgb, var(--c-brand) 35%, var(--c-surface)); color: color-mix(in srgb, var(--c-brand) 30%, #fff); }
+
+/* v8 (дирижёр 30.11 по v7): настройки ленты — своя всплывашка (тир, турниры, «Сбросить») */
+.mf-set { position: relative; flex: none; margin-left: auto; display: inline-flex; }
+.mf-set .mf-set__b { width: 34px; height: 34px; background: var(--c-control); }
+.mf-set__dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--c-brand); pointer-events: none; }
+.popover.mf-pop { width: 340px; max-height: min(520px, 80vh); overflow-y: auto; padding: var(--space-8); }
+.mf-st__cap { display: flex; align-items: baseline; justify-content: space-between; padding: var(--space-6) var(--space-8) var(--space-6); color: var(--c-text-2); font: var(--type-caption-1-medium); }
+.mf-st__cap small { font: var(--num-caption-1); }
+.mf-st__tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); padding: 0 var(--space-4) var(--space-8); }
+.mf-st__tier { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-4); height: 32px; border: 0; border-radius: var(--radius-8); background: var(--c-control); color: var(--c-text-2); font: var(--type-caption-1-medium); cursor: pointer; }
+.mf-st__tier.is-on { background: var(--c-surface); color: var(--c-text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.mf-st__g + .mf-st__g { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid rgba(255, 255, 255, .06); }
+.mf-st__gh { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-8) var(--space-2); color: var(--c-text-2); font: var(--type-caption-1); }
+.mf-st__i { display: flex; align-items: center; gap: var(--space-8); width: 100%; height: 36px; padding: 0 var(--space-8); border: 0; border-radius: var(--radius-8); background: none; color: var(--c-text); font: var(--type-body-2); text-align: left; cursor: pointer; }
+.mf-st__i:hover { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.mf-st__i img { flex: none; width: 20px; height: 20px; object-fit: contain; }
+.mf-st__n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mf-st__e { margin: 0; padding: var(--space-8); color: var(--c-text-2); font: var(--type-caption-1); }
+.mf-st__ft { display: flex; justify-content: flex-end; margin-top: var(--space-6); padding: var(--space-8) var(--space-8) var(--space-2); border-top: 1px solid rgba(255, 255, 255, .06); }
+.mf-st__reset { padding: 0; border: 0; background: none; color: var(--c-text-2); font: var(--type-caption-1-medium); cursor: pointer; }
+.mf-st__reset:hover:not(:disabled) { color: var(--c-text); }
+.mf-st__reset:disabled { opacity: .4; cursor: default; }
+
+/* лаба matches-page, ?p=1 */
+.mp-top { margin: 0 var(--space-32); }
+.mp1 .sh3-game:not(.sh5-lang) { display: none; }   /* 190-23: выбор игры в шапке сайта — только в фильтре */
+@media (max-width: 799px) { .mp-top { margin-inline: var(--space-16); } }
+/* самопроверка 30.11: с правой колонкой карточка матча уже (~1000) — лайв-данные карты наезжали на «Модель / Кэф»; ужаты колонки, чтобы всё влезало */
+@media (min-width: 800px) {
+  .mf-col .mc { grid-template-columns: minmax(0, 1fr) 176px; }
+  .mf-col .mc__g { grid-template-columns: minmax(160px, 180px) 40px minmax(0, 1fr) repeat(4, 60px); }
+  .mf-col .mc__lvh, .mf-col .mc__lvd { grid-template-columns: 56px 56px 40px 96px 48px; column-gap: var(--space-6); }
+}
+/* v6–v9: слайдер в левой колонке — колонки начинаются сразу под шапкой сайта */
+.mf-cols.is-sl { margin-top: var(--layout-widget-gap, 12px); }
+.mf-cols.is-sl .mf-aside { margin-top: 0; }
+.mf-cols.is-sl .mf-aside .news, .mf-cols.is-sl .mf-aside .widget { width: 100%; }

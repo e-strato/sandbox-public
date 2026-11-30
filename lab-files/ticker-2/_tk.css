@@ -1,0 +1,143 @@
+/* Лаба ticker-2, v1 — правки бегущей строки (168-1, 169-2). Только токены. */
+/* значок игры — маской цвета текста, как GameIcon v1 */
+.tk2-g { flex: none; width: 14px; height: 14px; background: var(--c-text-3); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+/* серия завершилась — значком или мелко */
+.mtk__st.tk2-fin { display: inline-flex; align-items: center; color: var(--c-text-3); font: var(--type-caption-2, 400 11px/14px var(--font-sans)); }
+
+/* скрыть строку — кнопка справа поверх края строки */
+.sh4 > .tk2-x { position: absolute; top: 0; right: 0; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-left: 1px solid var(--c-border); background: var(--w-page); color: var(--c-text-3); cursor: pointer; }
+.sh4 > .tk2-x:hover { color: var(--c-text); background: var(--c-surface); }
+.sh4:has(.tk2-x) > .mtk { padding-right: 40px; }
+@media (max-width: 799px) { .sh4 > .tk2-x { width: 34px; height: 34px; } .sh4:has(.tk2-x) > .mtk { padding-right: 34px; } }
+.tk2-off .sh4 > .mtk, .tk2-off .sh4 > .tk2-x { display: none; }
+:root.tk2-off:has(.sh4) { --site-head-h: 52px; }
+
+/* скрывать результаты — счёт точками, без зелёной плашки и серого проигравшего */
+/* :not(.tk4-f) — у перекидных (v14–v16) точки рисует сам скрипт */
+.tk2-spoil .mtk__m:not(.is-soon) .mtk__s:not(.tk4-f) { font-size: 0; background: var(--w-muted); color: var(--c-text-3); }
+.tk2-spoil .mtk__m:not(.is-soon) .mtk__s:not(.tk4-f)::after { content: '•:•'; font: var(--num-tag); line-height: 16px; }
+.tk2-spoil .mtk__t.is-dim { color: var(--c-text); }
+
+/* меню аватара */
+.tk2-menu { position: fixed; z-index: calc(var(--z-modal, 1000) + 10); min-width: 248px; box-sizing: border-box; padding: var(--space-4, 4px); border: 1px solid var(--c-border); border-radius: var(--radius-12, 12px); background: var(--c-surface); box-shadow: 0 8px 24px rgb(0 0 0 / .4); }
+.tk2-menu a.sh3-menu__i { color: var(--c-text); text-decoration: none; }
+.tk2-hr { margin: var(--space-4, 4px) 0; border: 0; border-top: 1px solid var(--c-border); }
+.tk2-sw { justify-content: space-between; gap: var(--space-12, 12px); text-align: left; }
+.tk2-sw__t { display: flex; flex-direction: column; gap: 2px; }
+.tk2-sw__t small { color: var(--c-text-3); font: var(--type-caption-1); }
+.tk2-sw__s { flex: none; position: relative; width: 32px; height: 18px; border-radius: 9px; background: var(--w-muted); transition: background .15s; }
+.tk2-sw__s::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-text-3); transition: transform .15s, background .15s; }
+.tk2-sw__s.is-on { background: var(--c-brand); }
+.tk2-sw__s.is-on::after { transform: translateX(14px); background: var(--c-text); }
+
+/* v3 — язычок: у скрытой строки под шапкой справа торчит ярлычок, клик — строка вернулась */
+.sh4 > .tk2-tab { display: none; }
+.tk2-off .sh4 > .tk2-tab { position: absolute; top: 100%; right: var(--space-32, 32px); display: grid; place-items: center; width: 48px; height: 16px; padding: 0; border: 1px solid var(--c-border); border-top: 0; border-radius: 0 0 var(--radius-8, 8px) var(--radius-8, 8px); background: var(--w-page); color: var(--c-text-3); cursor: pointer; }
+.tk2-off .sh4 > .tk2-tab svg { transform: rotate(180deg); width: 16px; height: 16px; }
+.tk2-off .sh4 > .tk2-tab:hover { color: var(--c-text); background: var(--c-surface); }
+@media (max-width: 799px) { .tk2-off .sh4 > .tk2-tab { right: var(--space-12, 12px); } }
+
+/* виды меню аватара (v4–v7). Ряды выровнены: переключатель по центру ряда */
+.tk2-sw, .tk2-chk { align-items: center; }
+/* v4 — карточка профиля */
+.tk2-menu[data-look="card"] { min-width: 288px; }
+.tk2-card { display: flex; align-items: center; gap: var(--space-12, 12px); padding: var(--space-8, 8px); border-radius: var(--radius-8, 8px); color: var(--c-text); text-decoration: none; }
+.tk2-card:hover { background: var(--w-muted); }
+.tk2-card img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.tk2-card__t { flex: 1; display: flex; flex-direction: column; gap: 2px; font: var(--type-body-1-strong, 600 14px/20px var(--font-sans)); }
+.tk2-card__t small { color: var(--c-text-3); font: var(--type-caption-1); }
+.tk2-card svg { color: var(--c-text-3); }
+.tk2-cap { margin: var(--space-8, 8px) 0 0; padding: var(--space-4, 4px) var(--space-8, 8px); border-top: 1px solid var(--c-border); color: var(--c-text-3); font: var(--type-caption-1-strong, 600 12px/16px var(--font-sans)); padding-top: var(--space-12, 12px); }
+/* v5 — значки слева */
+.tk2-ico { justify-content: flex-start; gap: var(--space-12, 12px); }
+.tk2-ico .tk2-sw__t { flex: 1; }
+.tk2-ico__i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-8, 8px); background: var(--w-muted); color: var(--c-text-2); }
+/* v6 — сегменты */
+.tk2-menu[data-look="seg"] { min-width: 280px; }
+.tk2-seg { display: flex; flex-direction: column; gap: var(--space-6, 6px); padding: var(--space-8, 8px); }
+.tk2-seg__l { color: var(--c-text-2); font: var(--type-caption-1); }
+.tk2-seg__r { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: var(--radius-8, 8px); background: var(--w-muted); }
+.tk2-seg__b { height: 30px; border: 0; border-radius: 6px; background: none; color: var(--c-text-2); font: var(--type-body-1); cursor: pointer; }
+.tk2-seg__b:hover { color: var(--c-text); }
+.tk2-seg__b.is-on { background: var(--c-surface); color: var(--c-text); box-shadow: 0 1px 2px rgb(0 0 0 / .3); }
+.tk2-note { margin: 0; padding: var(--space-4, 4px) var(--space-8, 8px) var(--space-8, 8px); color: var(--c-text-3); font: var(--type-caption-1); }
+/* v7 — галочки, как меню игры и языка */
+.tk2-chk { justify-content: space-between; gap: var(--space-12, 12px); text-align: left; }
+.tk2-chk svg { flex: none; color: var(--c-text); }
+.tk2-chk__0 { flex: none; width: 16px; }
+
+/* v8 — профиль отдельно, ниже раздел «Настройки отображения» (значки и переключатели — как v5) */
+.tk2-menu[data-look="groups"] { min-width: 300px; }
+.tk2-menu[data-look="groups"] a.tk2-ico > svg { flex: none; color: var(--c-text-3); }
+
+/* v9–v11 — меню как в iOS: своя обёртка (без стилей popover), ряды 44, текст 15, переключатель 44×26, без значков и подписей */
+.tk2-menu.tk3 { width: 248px; min-width: 0; padding: 0; border: 0; border-radius: 14px; background: none; box-shadow: none; transform-origin: top right; animation: tk3-in .16s ease-out; }
+@keyframes tk3-in { from { opacity: 0; transform: scale(.94); } }
+.tk3-in { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--c-border); border-radius: 14px; background: var(--c-surface); box-shadow: 0 12px 40px rgb(0 0 0 / .5); }
+.tk3-row { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12, 12px); width: 100%; min-height: 44px; margin: 0; padding: 0 var(--space-14, 14px) 0 var(--space-16, 16px); border: 0; background: none; color: var(--c-text); font: 400 15px/20px var(--font-sans); text-align: left; text-decoration: none; cursor: pointer; }
+.tk3-row:hover { background: color-mix(in srgb, var(--c-text) 5%, transparent); }
+.tk3-row > svg { flex: none; color: var(--c-text-3); }
+/* линия между рядами — с отступом слева, как в iOS */
+.tk3-row + .tk3-row { position: relative; }
+.tk3-row + .tk3-row::before { content: ''; position: absolute; top: 0; left: var(--space-16, 16px); right: 0; border-top: 1px solid var(--c-border); }
+/* переключатель iOS */
+.tk3-sw { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: var(--w-muted); transition: background .2s; }
+.tk3-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgb(0 0 0 / .3); transition: transform .2s; }
+.tk3-sw.is-on { background: var(--c-brand); }
+.tk3-sw.is-on::after { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { .tk2-menu.tk3, .tk3-sw, .tk3-sw::after { animation: none; transition: none; } }
+
+/* v9, v11 — группы: каждая своей плашкой на тёмной подложке */
+.tk2-menu.tk3[data-look="ios"] .tk3-in, .tk2-menu.tk3[data-look="iosNote"] .tk3-in, .tk2-menu.tk3[data-look="iosHead"] .tk3-in, .tk2-menu.tk3[data-look="iosSmall"] .tk3-in { gap: var(--space-8, 8px); padding: var(--space-8, 8px); background: var(--w-page); }
+.tk3-g { display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; background: var(--c-surface); }
+/* v10 — один список, разделы — тёмной полосой 8 */
+.tk3-band { height: 8px; background: var(--w-page); }
+/* v11 — заголовок над группой и сноска под ней, мелко */
+.tk3-h, .tk3-f { padding: 0 var(--space-16, 16px); color: var(--c-text-3); font: 400 13px/16px var(--font-sans); }
+.tk3-h { margin: var(--space-4, 4px) 0 calc(var(--space-4, 4px) * -1); }
+.tk3-f { margin: calc(var(--space-4, 4px) * -1) 0 var(--space-4, 4px); }
+
+/* v13 — как v12, меньше: меню 216, ряды 36, текст 14, переключатель 36×22; профиль открыт — ряд выделен */
+.tk2-menu.tk3[data-look="iosSmall"] { width: 216px; border-radius: 12px; }
+.tk2-menu.tk3[data-look="iosSmall"] .tk3-in { gap: var(--space-6, 6px); padding: var(--space-6, 6px); border-radius: 12px; }
+[data-look="iosSmall"] .tk3-g { border-radius: 8px; }
+[data-look="iosSmall"] .tk3-row { min-height: 36px; padding: 0 var(--space-10, 10px) 0 var(--space-12, 12px); font: 400 14px/18px var(--font-sans); }
+[data-look="iosSmall"] .tk3-row + .tk3-row::before { left: var(--space-12, 12px); }
+[data-look="iosSmall"] .tk3-row > svg { width: 14px; height: 14px; }
+[data-look="iosSmall"] .tk3-h { padding: 0 var(--space-12, 12px); font: 400 12px/16px var(--font-sans); }
+[data-look="iosSmall"] .tk3-sw { width: 36px; height: 22px; border-radius: 11px; }
+[data-look="iosSmall"] .tk3-sw::after { width: 18px; height: 18px; }
+[data-look="iosSmall"] .tk3-sw.is-on::after { transform: translateX(14px); }
+.tk3-row.is-cur { background: color-mix(in srgb, var(--c-brand) 18%, transparent); font-weight: 600; cursor: default; }
+.tk3-row.is-cur > svg { color: var(--c-brand); }
+
+/* v14–v16 — значок игры 12 (было 14), у всех игр один размер */
+[data-flip] .tk2-g { width: 12px; height: 12px; }
+/* перекидные цифры по центру вместо счёта (как часы обложки матча MatchCover v1, только меньше: плитка 14×22, цифра 13) */
+.mtk__s.tk4-f { display: inline-flex; align-items: center; gap: 2px; height: auto; padding: 0; border-radius: 0; background: none; font-size: inherit; }
+.mtk__s.tk4-f::after { content: none !important; }
+.tk4-f > span { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 22px; border-radius: 4px;
+  background: linear-gradient(#2c2c31 50%, #232327 50%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 1px 2px rgb(0 0 0 / .4);
+  color: var(--c-text); font: 600 13px/1 var(--font-mono); }
+.tk4-f > span::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgb(0 0 0 / .55); }
+.tk4-f > i { padding: 0 1px; color: var(--c-text-3); font: 600 12px/1 var(--font-mono); font-style: normal; }
+@media (max-width: 799px) { .tk4-f > span { width: 12px; height: 20px; font-size: 12px; } }
+
+/* v15 — плитки цветом состояния: идёт — красные, завершилась — зелёные, скоро — фиолетовые */
+[data-flip="state"] .is-live .tk4-f > span, [data-flip="state"] .is-pause .tk4-f > span { background: linear-gradient(color-mix(in srgb, var(--c-live) 42%, #232327) 50%, color-mix(in srgb, var(--c-live) 34%, #1c1c1f) 50%); color: #fff; }
+[data-flip="state"] .is-done .tk4-f > span { background: linear-gradient(color-mix(in srgb, var(--w-up) 36%, #232327) 50%, color-mix(in srgb, var(--w-up) 28%, #1c1c1f) 50%); color: #fff; }
+[data-flip="state"] .is-soon .tk4-f > span { background: linear-gradient(color-mix(in srgb, var(--c-brand) 46%, #232327) 50%, color-mix(in srgb, var(--c-brand) 38%, #1c1c1f) 50%); color: #fff; }
+[data-flip="state"].tk2-spoil .mtk__m:not(.is-soon) .tk4-f > span { background: linear-gradient(#2c2c31 50%, #232327 50%); color: var(--c-text-3); }
+
+/* v16 — светлые плитки, тёмные цифры: ярче всего в строке */
+[data-flip="light"] .tk4-f > span { background: linear-gradient(#f4f4f6 50%, #e4e4e8 50%); box-shadow: 0 1px 2px rgb(0 0 0 / .5); color: #111113; }
+[data-flip="light"] .tk4-f > span::after { background: rgb(0 0 0 / .18); }
+[data-flip="light"] .tk4-f > i { color: var(--c-text-2); }
+
+/* v17, v18 — значок игры 12; время «скоро» по центру серой плашкой, как счёт (18 высотой, цифры --num-tag) */
+[data-chip] .tk2-g { width: 12px; height: 12px; }
+[data-chip] .mtk__m.is-soon .mtk__s.tk5-time { gap: 4px; background: var(--w-muted); color: var(--c-text); }
+.tk5-time svg { flex: none; color: var(--c-text-3); }
+/* число непрочитанного у «Профиля» — как кружок на аватаре; стрелка/галочка — после него */
+.tk3-row > span:first-child { flex: 1; }
+.tk3-n { flex: none; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: var(--c-live); color: #fff; font: 600 11px/18px var(--font-sans); text-align: center; }

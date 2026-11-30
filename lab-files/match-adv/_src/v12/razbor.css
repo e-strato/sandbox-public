@@ -1,0 +1,62 @@
+/* Лаба match-adv v12, 180-13: сайдбар «Разбор» на месте правой колонки (было: лаба w-sidebar v37, _sd.css — вид упрощён под движок: фон виджета, скругление 12) */
+.rz { display: flex; flex-direction: column; min-height: 0; height: 100%; max-height: calc(100vh - 96px); border-radius: var(--radius-12, 12px); background: var(--c-surface, #0f0f0f); color: var(--c-text); font: var(--type-body-2); overflow: hidden; animation: rz-in .22s cubic-bezier(.22, .8, .3, 1); }
+@keyframes rz-in { from { opacity: 0; transform: translateX(16px); } }
+.rz-hd { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12); border-bottom: 1px solid var(--c-border); }
+.rz-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rz-tt small { color: var(--c-text-3); font: var(--type-caption-2); }
+.rz-tt b { overflow: hidden; font: var(--type-body-1-strong, 600 15px/20px var(--font-sans)); white-space: nowrap; text-overflow: ellipsis; }
+.rz-sq { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--radius-8); background: color-mix(in srgb, var(--c-text) 6%, transparent); color: var(--c-text-2); cursor: pointer; }
+.rz-sq:hover { background: color-mix(in srgb, var(--c-text) 12%, transparent); color: var(--c-text); }
+.rz-bd { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-12); animation: rz-in .18s ease-out; }
+.rz-id { display: flex; align-items: center; gap: var(--space-12); }
+.rz-id > div { display: flex; flex-direction: column; min-width: 0; }
+.rz-id b { font: var(--type-body-1-strong, 600 15px/20px var(--font-sans)); }
+.rz-id small { color: var(--c-text-3); font: var(--type-caption-1); }
+.rz-ph, .rz-av { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.rz-av { width: 28px; height: 28px; }
+.rz-form { display: flex; align-items: center; gap: 4px; }
+.rz-form i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font: 600 10px/1 var(--font-sans); font-style: normal; }
+.rz-form i.is-w { background: color-mix(in srgb, #3dd68c 18%, transparent); color: #3dd68c; }
+.rz-form i.is-l { background: color-mix(in srgb, #ff6369 18%, transparent); color: #ff6369; }
+.rz-form small { margin-left: var(--space-6); color: var(--c-text-3); font: var(--type-caption-2); }
+.rz-b { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-12); border-radius: var(--radius-8); background: color-mix(in srgb, var(--c-text) 4%, transparent); }
+.rz-bh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); }
+.rz-bh b { font: var(--type-caption-1-medium, 500 12px/16px var(--font-sans)); }
+.rz-bh small { color: var(--c-text-3); font: var(--num-caption-2); }
+.rz-tr { display: flex; justify-content: space-between; gap: var(--space-8); color: var(--c-text-2); }
+.rz-tr b { color: var(--c-text); font: var(--num-body-2-strong, 600 13px/18px var(--font-mono)); font-variant-numeric: tabular-nums; }
+.rz-tr i, .rz-tr b i { font-style: normal; }
+.is-up { color: #3dd68c; } .is-dn { color: #ff6369; }
+.rz-kv { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "k v" "u c"; gap: 2px var(--space-8); }
+.rz-kv > span { grid-area: k; color: var(--c-text-2); }
+.rz-kv > b { grid-area: v; font: 600 16px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.rz-kv > small { grid-area: u; color: var(--c-text-3); font: var(--num-caption-2); }
+.rz-cmp { grid-area: c; justify-self: end; color: var(--c-text-3); font: var(--type-caption-2); }
+.rz-cmp.is-good { color: #3dd68c; } .rz-cmp.is-bad { color: #ff6369; }
+.rz-h { margin: var(--space-4) 0 0; color: var(--c-text-3); font: var(--type-caption-1-medium, 500 12px/16px var(--font-sans)); }
+.rz-list { display: flex; flex-direction: column; gap: 2px; }
+.rz-li, .rz-focus { display: flex; align-items: center; gap: var(--space-8); width: 100%; padding: var(--space-6) var(--space-8); border: 0; border-radius: var(--radius-8); background: none; color: var(--c-text); font: inherit; text-align: left; cursor: pointer; }
+.rz-li:hover, .rz-focus:hover { background: color-mix(in srgb, var(--c-text) 6%, transparent); }
+.rz-li > span, .rz-focus > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rz-li small, .rz-focus small { overflow: hidden; color: var(--c-text-3); font: var(--type-caption-2); white-space: nowrap; text-overflow: ellipsis; }
+.rz-li em, .rz-focus em { color: var(--c-text-2); font: var(--num-caption-1); font-style: normal; font-variant-numeric: tabular-nums; }
+.rz-focus { padding: var(--space-8); background: color-mix(in srgb, var(--c-text) 4%, transparent); }
+.rz-go { color: var(--c-text-3); }
+.rz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.rz-hc { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--space-8) var(--space-4); border: 0; border-radius: var(--radius-8); background: color-mix(in srgb, var(--c-text) 4%, transparent); color: var(--c-text); font: var(--type-caption-1); cursor: pointer; }
+.rz-hc:hover { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.rz-hc b { max-width: 100%; overflow: hidden; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.rz-hc small { color: var(--c-text-3); font: var(--num-caption-2); }
+.rz-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); }
+.rz-stats > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-8) 0; border-radius: var(--radius-8); background: color-mix(in srgb, var(--c-text) 4%, transparent); }
+.rz-stats b { font: 600 16px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.rz-stats small { color: var(--c-text-3); font: var(--type-caption-2); }
+/* «Открыть страницу» — прибита к низу сайдбара */
+.rz-ft { padding: var(--space-12); border-top: 1px solid var(--c-border); }
+.rz-open { display: flex; align-items: center; justify-content: center; gap: var(--space-6); height: 34px; border-radius: var(--radius-8); background: color-mix(in srgb, var(--c-text) 8%, transparent); color: var(--c-text); font: var(--type-body-2-strong, 600 13px/18px var(--font-sans)); text-decoration: none; }
+.rz-open:hover { background: color-mix(in srgb, var(--c-text) 14%, transparent); }
+.rz-open.is-off { color: var(--c-text-3); }
+/* вход в «Разбор» — команда и игрок в блоке команд нажимаются */
+.mt9 .rz-tap { cursor: pointer; }
+.mt9 .mt9__h.rz-tap:hover { background: color-mix(in srgb, var(--c-text) 5%, transparent); }
+.mt9 .mt9__h.is-picked { background: color-mix(in srgb, var(--c-text) 8%, transparent); }

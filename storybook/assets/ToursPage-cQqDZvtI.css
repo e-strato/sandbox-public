@@ -1,0 +1,1 @@
+.tp10-sd.spn{border:0;box-shadow:none;background:var(--spn-bg)}@media(min-width:800px){.tp10-aside.is-on .tp10-sd.spn{position:absolute;inset:0 0 auto;width:auto;height:calc(100vh - 110px);max-height:none;min-height:360px;z-index:2;animation:spn-in .22s cubic-bezier(.22,.8,.3,1)}.tp10-aside.is-on .tp10-sd.spn.is-out{animation:spn-out .2s ease-in forwards}}
