@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- v4: доска «До / После» по блокам страницы матча (до начала и идёт), правило v1 — большие 16, маленькие 12; снимки — _board/ (снимает scratchpad board.mjs) -->
+<title>v4 · Доска матча до / после</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 24px 32px 48px; background: #171717; color: #e8e8ea; font: 14px/1.4 system-ui, -apple-system, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 20px; } p.lead { margin: 0 0 24px; color: #9a9aa0; }
+section { margin: 0 0 28px; } h3 { margin: 0 0 8px; font-weight: 500; color: #9a9aa0; } h3 b { color: #e8e8ea; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+figure { margin: 0; min-width: 0; } figcaption { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; }
+figcaption span { font: 500 12px ui-monospace, monospace; color: #9a9aa0; }
+img { display: block; max-width: 100%; height: auto; border-radius: 8px; background: #000; }
+</style></head><body>
+<h1>Матч — поля блоков до / после</h1>
+<p class="lead">Правило v1: большие блоки (основная колонка, обложка) — 16, маленькие (правая колонка, плитки) — 12; шапка виджета — 48. Зелёным — поле по правилу, красным — иначе; цифры — ← слева, → справа, ↓ снизу (· — содержимое по центру, не поле).</p>
+<section><h3>Матч · до начала · <b>pcv-card</b></h3><div class="pair">
+<figure><figcaption>До <span>←· →20 ↓20</span></figcaption><img src="../../block-pads/_board/pre0-0-before.png" alt=""></figure>
+<figure><figcaption>После <span>←· →20 ↓20</span></figcaption><img src="../../block-pads/_board/pre0-0-after.png" alt=""></figure></div></section>
+<section><h3>Матч · до начала · <b>11-еvs3-е</b></h3><div class="pair">
+<figure><figcaption>До <span>←16 →16 ↓12</span></figcaption><img src="../../block-pads/_board/pre0-1-before.png" alt=""></figure>
+<figure><figcaption>После <span>←12 →12 ↓12</span></figcaption><img src="../../block-pads/_board/pre0-1-after.png" alt=""></figure></div></section>
+<section><h3>Матч · до начала · <b>4–3vs5–1</b></h3><div class="pair">
+<figure><figcaption>До <span>←16 →16 ↓12</span></figcaption><img src="../../block-pads/_board/pre0-2-before.png" alt=""></figure>
+<figure><figcaption>После <span>←12 →12 ↓12</span></figcaption><img src="../../block-pads/_board/pre0-2-after.png" alt=""></figure></div></section>
+<section><h3>Матч · до начала · <b>58%vs77%</b></h3><div class="pair">
+<figure><figcaption>До <span>←16 →16 ↓12</span></figcaption><img src="../../block-pads/_board/pre0-3-before.png" alt=""></figure>
+<figure><figcaption>После <span>←12 →12 ↓12</span></figcaption><img src="../../block-pads/_board/pre0-3-after.png" alt=""></figure></div></section>
+<section><h3>Матч · до начала · <b>vs</b></h3><div class="pair">
+<figure><figcaption>До <span>←16 →· ↓20</span></figcaption><img src="../../block-pads/_board/pre0-4-before.png" alt=""></figure>
+<figure><figcaption>После <span>←12 →· ↓20</span></figcaption><img src="../../block-pads/_board/pre0-4-after.png" alt=""></figure></div></section>
+<section><h3>Матч · до начала · <b>Team Yandex Nigma Galaxy</b></h3><div class="pair">
+<figure><figcaption>До <span>←12 →· ↓24</span></figcaption><img src="../../block-pads/_board/pre0-5-before.png" alt=""></figure>
+<figure><figcaption>После <span>←16 →· ↓24</span></figcaption><img src="../../block-pads/_board/pre0-5-after.png" alt=""></figure></div></section>
+<section><h3>Матч · до начала · <b>+11</b></h3><div class="pair">
+<figure><figcaption>До <span>←14 →14 ↓24</span></figcaption><img src="../../block-pads/_board/pre0-6-before.png" alt=""></figure>
+<figure><figcaption>После <span>←12 →12 ↓14</span></figcaption><img src="../../block-pads/_board/pre0-6-after.png" alt=""></figure></div></section>
+<section><h3>Матч · идёт · <b>1 : 1</b></h3><div class="pair">
+<figure><figcaption>До <span>←19 →16 ↓13</span></figcaption><img src="../../block-pads/_board/live-0-before.png" alt=""></figure>
+<figure><figcaption>После <span>←16 →16 ↓13</span></figcaption><img src="../../block-pads/_board/live-0-after.png" alt=""></figure></div></section>
+<section><h3>Матч · идёт · <b>PARIVISION Team Spirit</b></h3><div class="pair">
+<figure><figcaption>До <span>←4 →4 ↓28</span></figcaption><img src="../../block-pads/_board/live-1-before.png" alt=""></figure>
+<figure><figcaption>После <span>←16 →16 ↓28</span></figcaption><img src="../../block-pads/_board/live-1-after.png" alt=""></figure></div></section>
+<section><h3>Матч · идёт · <b>+11</b></h3><div class="pair">
+<figure><figcaption>До <span>←14 →14 ↓24</span></figcaption><img src="../../block-pads/_board/live-2-before.png" alt=""></figure>
+<figure><figcaption>После <span>←12 →12 ↓14</span></figcaption><img src="../../block-pads/_board/live-2-after.png" alt=""></figure></div></section>
+</body></html>

@@ -1,0 +1,145 @@
+/* Лаба cover-tiles v17+: виджет цифр справа и блок факта под обложкой */
+/* заглушка правой колонки турнира («Виджет · Пока пусто») — её место занимают цифры */
+.etpage__r > .widget:has(.empty-state), .etpage__r > .widget:has([class*="empty"]) { display: none; }
+.lcv-num-box { display: contents; }
+.lcv-num__main { display: flex; flex-direction: column; gap: 4px; padding: 4px 12px 12px; }
+.lcv-num__main small { color: var(--c-text-3); font: 400 12px/16px var(--font-sans); }
+.lcv-num__main b { color: var(--c-text); font: 600 28px/32px var(--font-mono); }
+.lcv-num__r { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 40px; margin: 0 12px; border-top: 1px solid color-mix(in srgb, var(--c-text) 8%, transparent); }
+.lcv-num__r small { overflow: hidden; color: var(--c-text-2); font: 400 13px/18px var(--font-sans); white-space: nowrap; text-overflow: ellipsis; }
+.lcv-num__r b { display: inline-flex; align-items: center; gap: 6px; color: var(--c-text); font: 600 15px/20px var(--font-mono); white-space: nowrap; }
+.lcv-num__r b > *, .lcv-num__main b > * { display: inline-flex; align-items: center; gap: 6px; }
+
+.lcv-fact { display: flex; align-items: center; gap: 16px; margin-top: 12px; padding: 16px; border-radius: 12px; background: var(--c-surface-widget, #141416); }
+.lcv-fact__ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, #a78bfa 18%, transparent); color: #c4b5fd; font-size: 18px; }
+.lcv-fact__b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lcv-fact__k { display: inline-flex; align-items: center; gap: 8px; color: #c4b5fd; font: 600 12px/16px var(--font-sans); }
+.lcv-fact__k em { padding: 1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--c-text) 8%, transparent); color: var(--c-text-3); font: 500 11px/14px var(--font-sans); font-style: normal; }
+.lcv-fact__t { color: var(--c-text); font: 500 16px/24px var(--font-sans); text-wrap: pretty; }
+.lcv-fact__n { flex: none; display: flex; flex-direction: column; gap: 2px; min-width: 104px; padding-right: 16px; border-right: 1px solid color-mix(in srgb, var(--c-text) 10%, transparent); }
+.lcv-fact__n b { color: var(--c-text); font: 700 32px/36px var(--font-mono); white-space: nowrap; }
+.lcv-fact__n small { color: var(--c-text-3); font: 400 12px/16px var(--font-sans); white-space: nowrap; }
+.lcv-num .widget { padding-bottom: 4px; }
+
+/* ——— v19–v22: факт — новые виды ——— */
+.lcv-fact__k { display: inline-flex; align-items: center; gap: 8px; color: #c4b5fd; font: 600 12px/16px var(--font-sans); letter-spacing: .01em; }
+/* v19 «Большая цифра» */
+.lcv-ban { position: relative; display: flex; align-items: center; gap: 24px; min-height: 168px; margin-top: 12px; padding: 24px 28px; border-radius: 12px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(90% 140% at 100% 50%, color-mix(in srgb, #8b5cf6 30%, transparent), transparent 60%), #0e0e11; }
+.lcv-ban__bg { position: absolute; right: -10%; top: 50%; width: 60%; aspect-ratio: 1; transform: translateY(-50%); object-fit: cover; filter: blur(40px) saturate(1.4); opacity: .45; z-index: -2; }
+.lcv-ban__ghost { position: absolute; right: -2%; bottom: -38%; z-index: -1; font: 900 260px/1 var(--font-sans); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, #fff 10%, transparent); white-space: nowrap; pointer-events: none; }
+.lcv-ban__l { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; max-width: 520px; }
+.lcv-ban__t { color: var(--c-text); font: 600 20px/28px var(--font-sans); text-wrap: pretty; }
+.lcv-ban__n { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; text-align: right; }
+.lcv-ban__n b { font: 800 88px/0.95 var(--font-sans); letter-spacing: -.04em; background: linear-gradient(180deg, #fff 20%, #c4b5fd 70%, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+.lcv-ban__n small { color: var(--c-text-2); font: 500 13px/16px var(--font-sans); }
+/* v20 «Кольца» */
+.lcv-ring { display: flex; align-items: center; gap: 28px; margin-top: 12px; padding: 20px 24px; border-radius: 12px; background: var(--c-surface-widget, #141416); }
+.lcv-ring__svg { position: relative; flex: none; display: grid; place-items: center; width: 132px; height: 132px; }
+.lcv-ring__svg svg { position: absolute; inset: 0; }
+.lcv-ring__svg > b { font: 700 22px/1 var(--font-mono); color: var(--c-text); }
+.lcv-ring__tr, .lcv-ring__v { fill: none; stroke-width: 14; stroke-linecap: round; }
+.lcv-ring__tr.is-0 { stroke: color-mix(in srgb, #a78bfa 16%, transparent); } .lcv-ring__tr.is-1 { stroke: color-mix(in srgb, #2dd4bf 14%, transparent); }
+.lcv-ring__v { transition: stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1); } .lcv-ring__v.is-0 { stroke: #a78bfa; } .lcv-ring__v.is-1 { stroke: #2dd4bf; }
+.lcv-ring__b { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lcv-ring__t { color: var(--c-text); font: 600 18px/26px var(--font-sans); text-wrap: pretty; }
+.lcv-ring__lg { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 4px; }
+.lcv-ring__lg > span { display: inline-flex; align-items: center; gap: 8px; color: var(--c-text-2); font: 500 13px/18px var(--font-sans); }
+.lcv-ring__lg i { width: 10px; height: 10px; border-radius: 50%; } .lcv-ring__lg i.is-0 { background: #a78bfa; } .lcv-ring__lg i.is-1 { background: #2dd4bf; }
+.lcv-ring__lg b { color: var(--c-text); font: 600 13px/18px var(--font-mono); }
+/* v21 «Цитатой» */
+.lcv-q { position: relative; display: flex; gap: 8px; margin-top: 12px; padding: 22px 28px 20px 20px; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(circle at 1px 1px, color-mix(in srgb, #fff 7%, transparent) 1px, transparent 0) 0 0 / 14px 14px, var(--c-surface-widget, #141416); }
+.lcv-q__mark { flex: none; margin-top: -14px; font: 800 120px/1 Georgia, 'Times New Roman', serif; background: linear-gradient(180deg, #c4b5fd, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lcv-q__b { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lcv-q__t { color: var(--c-text); font: 600 22px/32px var(--font-sans); letter-spacing: -.01em; text-wrap: pretty; }
+.lcv-q__t mark { padding: 0 4px; border-radius: 4px; background: linear-gradient(transparent 55%, color-mix(in srgb, #8b5cf6 55%, transparent) 55%); color: #fff; }
+.lcv-q__src { display: inline-flex; align-items: center; gap: 8px; color: var(--c-text-3); font: 500 12px/16px var(--font-sans); }
+.lcv-q__src img { width: 20px; height: 20px; border-radius: 6px; object-fit: cover; }
+/* v22 «Голограмма» */
+.lcv-foil-w { margin-top: 12px; perspective: 900px; }
+.lcv-foil { --rx: 0deg; --ry: 0deg; position: relative; display: flex; align-items: center; gap: 20px; padding: 18px 24px 18px 18px; border-radius: 14px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #1b1630, #121218 55%, #16212a); box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 10%, transparent), 0 18px 40px rgb(0 0 0 / .35);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out; }
+.lcv-foil__holo { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: color-dodge; opacity: .3;
+  background: radial-gradient(40% 70% at var(--mx) var(--my), rgb(255 255 255 / .35), transparent 70%),
+    linear-gradient(115deg, transparent 20%, #ff6ad5 35%, #c774e8 42%, #ad8cff 50%, #8795e8 57%, #94d0ff 65%, transparent 80%) calc(var(--mx) * 1.5) 0 / 250% 100%; }
+.lcv-foil__pic { flex: none; width: 76px; height: 96px; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .15); background: #0b0b0e; }
+.lcv-foil__pic img { width: 100%; height: 100%; object-fit: cover; }
+.lcv-foil__b { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.lcv-foil__t { color: var(--c-text); font: 600 18px/26px var(--font-sans); text-wrap: pretty; }
+.lcv-foil__n { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-left: 20px; border-left: 1px solid rgb(255 255 255 / .1); }
+.lcv-foil__n b { font: 800 48px/1 var(--font-sans); letter-spacing: -.03em; color: #fff; white-space: nowrap; }
+.lcv-foil__n small { color: var(--c-text-2); font: 500 12px/16px var(--font-sans); white-space: nowrap; }
+
+/* ——— v23–v25: компактный факт, текст по центру, фон — как у «Большой цифры» ——— */
+.lcv-c { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; padding: 18px 32px; border-radius: 12px; overflow: hidden; isolation: isolate; text-align: center;
+  background: radial-gradient(70% 160% at 50% 120%, color-mix(in srgb, #8b5cf6 32%, transparent), transparent 70%), #0e0e11; }
+.lcv-c__bg { position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); object-fit: cover; filter: blur(48px) saturate(1.4); opacity: .4; z-index: -2; }
+.lcv-c__ghost { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; font: 900 200px/1 var(--font-sans); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, #fff 9%, transparent); white-space: nowrap; pointer-events: none; }
+.lcv-c .lcv-fact__k { justify-content: center; }
+.lcv-c__t { max-width: 680px; color: var(--c-text); font: 600 18px/26px var(--font-sans); text-wrap: balance; }
+.lcv-c--2 { flex-direction: row; gap: 14px; min-height: 56px; padding: 0 24px; }
+.lcv-c--2 .lcv-c__ghost { font-size: 120px; }
+.lcv-c--2 .lcv-c__t { max-width: none; font: 500 15px/20px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lcv-c__sep { flex: none; width: 4px; height: 4px; border-radius: 50%; background: color-mix(in srgb, #fff 30%, transparent); }
+.lcv-c--3 .lcv-c__t mark { padding: 0; background: linear-gradient(180deg, #fff 10%, #c4b5fd 60%, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; font-size: 22px; }
+
+/* ——— v26–v29: без подписи — иконка ✦, процент выделен по-разному ——— */
+.lcv-d { gap: 8px; padding: 16px 32px; }
+.lcv-d__ex { position: absolute; top: 10px; right: 12px; padding: 1px 6px; border-radius: 4px; background: color-mix(in srgb, #fff 8%, transparent); color: var(--c-text-3); font: 500 11px/14px var(--font-sans); font-style: normal; }
+.lcv-d__ic { display: inline-grid; place-items: center; color: #c4b5fd; }
+/* v26: иконка в кружке сверху; процент — плашкой */
+.lcv-d--1 .lcv-d__ic { width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, #8b5cf6 22%, transparent); box-shadow: 0 0 16px color-mix(in srgb, #8b5cf6 45%, transparent); font-size: 13px; }
+.lcv-d--1 mark { display: inline-block; margin: 0 2px; padding: 0 8px; border-radius: 6px; background: linear-gradient(180deg, #a78bfa, #7c3aed); color: #fff; font-weight: 700; line-height: 26px; }
+/* v27: иконка в строке; процент — подчёркнут градиентной линией */
+.lcv-d--2 .lcv-d__ic { margin-right: 10px; font-size: 16px; vertical-align: 1px; }
+.lcv-d--2 mark { padding-bottom: 2px; background: linear-gradient(90deg, #c4b5fd, #8b5cf6) left bottom / 100% 3px no-repeat; color: #fff; font-weight: 700; }
+/* v28: иконка сверху крупно со свечением; процент — моно, фиолетовый, светится */
+.lcv-d--3 .lcv-d__ic { font-size: 20px; text-shadow: 0 0 14px #8b5cf6; }
+.lcv-d--3 mark { padding: 0 2px; background: none; color: #c4b5fd; font: 700 20px/26px var(--font-mono); text-shadow: 0 0 12px color-mix(in srgb, #8b5cf6 80%, transparent); }
+/* v29: иконка в строке плиткой; процент — в рамке */
+.lcv-d--4 .lcv-d__ic { width: 24px; height: 24px; margin-right: 10px; border-radius: 6px; background: color-mix(in srgb, #fff 8%, transparent); font-size: 12px; vertical-align: -5px; }
+.lcv-d--4 mark { margin: 0 2px; padding: 1px 7px; border: 1px solid color-mix(in srgb, #c4b5fd 55%, transparent); border-radius: 999px; background: color-mix(in srgb, #8b5cf6 12%, transparent); color: #fff; font-weight: 700; }
+
+/* ——— v30–v31: как v25, подпись → тихая иконка ——— */
+.lcv-e__ic { color: color-mix(in srgb, #c4b5fd 70%, transparent); font-size: 13px; line-height: 16px; }
+.lcv-e--2 .lcv-e__ic { margin-right: 8px; vertical-align: 2px; }
+.lcv-e__svg { display: inline-grid; place-items: center; height: 16px; }
+
+/* ——— v37–v40: цифра того же размера, выделена наклоном ——— */
+.lcv-s .lcv-c__t mark { position: relative; display: inline-block; margin: 0 4px; padding: 0 6px; background: none; color: #fff; font: inherit; font-weight: 700; -webkit-text-fill-color: currentColor; isolation: isolate; }
+.lcv-s .lcv-c__t mark::before { content: ''; position: absolute; z-index: -1; }
+.lcv-s--1 .lcv-c__t mark::before { inset: 1px 0; transform: skewX(-14deg); border-radius: 3px; background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.lcv-s--2 .lcv-c__t mark::before { left: -2px; right: -2px; bottom: 2px; height: 42%; transform: skewX(-14deg); background: color-mix(in srgb, #8b5cf6 70%, transparent); }
+.lcv-s--3 .lcv-c__t mark { padding: 0 2px; color: #c4b5fd; font-style: italic; }
+.lcv-s--3 .lcv-c__t mark::before { display: none; }
+.lcv-s--4 .lcv-c__t mark::before { inset: 1px 0; transform: skewX(-14deg); border: 1px solid color-mix(in srgb, #c4b5fd 70%, transparent); border-radius: 3px; background: color-mix(in srgb, #8b5cf6 16%, transparent); }
+/* v41 (дирижёр 02.12: «v37 норм, шрифт поменьше»): фраза 15/22 вместо 18/26 */
+.lcv-s--sm .lcv-c__t { font-size: 15px; line-height: 22px; }
+/* v42 (дирижёр 02.12: «возьмём наш primary, не понятно что за цвет в градиенте»): плашка — сплошной --c-brand (#3f238b), цифра --c-on-brand */
+.lcv-s--brand .lcv-c__t mark { color: var(--c-on-brand); }
+.lcv-s--brand .lcv-c__t mark::before { background: var(--c-brand); }
+
+/* ——— v44: общий фон с обложкой, факт светлее; фраза в две строки ——— */
+.lcv-u { gap: 8px; padding: 16px 32px; background: var(--c-surface-widget, #141416); }
+.lcv-u__blur { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.lcv-u__blur img { position: absolute; object-fit: cover; filter: blur(120px) saturate(1.6); opacity: .42; }
+.lcv-u__blur::after { content: ""; position: absolute; inset: 0; background: rgb(15 15 15 / .5); }
+.lcv-u .lcv-c__t { text-wrap: balance; }
+/* классы v42 на самой строке (а не на блоке) */
+.lcv-s.lcv-c__t mark, .lcv-s .lcv-c__t mark { position: relative; display: inline-block; margin: 0 4px; padding: 0 6px; background: none; font: inherit; font-weight: 700; isolation: isolate; }
+.lcv-c__t.lcv-s--sm { font-size: 15px; line-height: 22px; }
+.lcv-c__t.lcv-s--brand mark { color: var(--c-on-brand); }
+.lcv-c__t.lcv-s--brand mark::before { content: ''; position: absolute; z-index: -1; inset: 1px 0; transform: skewX(-14deg); border-radius: 3px; background: var(--c-brand); }
+
+/* ——— v45–v46: «меш» из цветов картинки на обложку и факт, зерно ——— */
+.lcv-mf { gap: 8px; padding: 16px 32px; background: #0e0e11; }
+.lcv-m { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.lcv-m::before { content: ''; position: absolute; left: 0; top: var(--my, 0); width: var(--mw, 100%); height: var(--mh, 100%); background: var(--mesh); opacity: .55; filter: saturate(1.3); }
+.lcv-m::after { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .09; mix-blend-mode: overlay; }
+.pcv-card > .lcv-m { z-index: -1; opacity: calc(1 - var(--p, 0)); }
+.pcv-card > .lcv-m::before { opacity: .38; }   /* обложка темнее, факт светлее */
+.pcv-card:has(> .lcv-m) > .pcv-blur { display: none; }
+.lcv-m.is-anim::before { animation: lcv-drift 18s ease-in-out infinite alternate; }
+@keyframes lcv-drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6%, 4%) scale(1.12); } 100% { transform: translate(5%, -3%) scale(1.06); } }

@@ -1,0 +1,46 @@
+/* (D) Отступы внутри блоков, v2 — правка по компонентам + правки v25–v31 Claude-A (токенами): одно поле 12 (--pad-block / --pad-card) там, где оно задаётся.
+   Поле — от края блока до строки (ряда, ячейки), а не до «чернил»: высота строки — её собственное дело, как в таблице. */
+
+/* Шапки виджетов (у тех, где поле у шапки своё): справа как слева */
+.widget:not(.widget--card) > .widget__hd { padding-inline: var(--pad-block) !important }
+
+/* «Новости» справа: строки — поле блока */
+.news-row { padding-inline: var(--pad-block) !important }
+
+/* «Матчи»: тёмная карточка матча — поле карточки */
+.mc__l { padding: var(--pad-card) var(--pad-card) var(--space-8) !important }
+
+/* Таблицы: первая и последняя ячейка — поле блока */
+.widget table tr > :first-child { padding-left: var(--pad-block) !important }
+.widget table tr > :last-child { padding-right: var(--pad-block) !important }
+.trf__ft { padding: var(--pad-block) !important }
+
+/* Списки в карточках-виджетах: своё лишнее поле 4–6 убрано — край задаёт виджет */
+.pla, .plr, .hp-tm, .hp-sides, .pltot.tm-tot { padding: 0 !important }
+.pla > *, .hp-tm > li, .plr > li { padding-inline: 0 !important }
+
+/* «Плей-офф»: карточка матча — поле карточки */
+.brk-m { padding-left: 0 !important }
+.brk-m__hd { padding-inline: var(--pad-card) !important }
+
+/* «О серии» → «Игроки»: строки — поле карточки, колонки героев как были (ники не режем) */
+.sst__card:not(.sst__mid) > .sst__row { padding-inline: var(--pad-card) !important }
+
+/* ——— v2: правки Claude-A из v31 (то, что дирижёр уже принял), переписаны токенами ——— */
+/* «О серии»: от сегмента до «Превью серии», от превью до «Игроки», до «Команды» — везде 24 (v28) */
+.sst { padding-top: var(--space-24) !important }
+.sst > .sst__h3:not(:first-child) { margin-top: var(--space-24) !important }
+/* Блок команд под графиком карты: снизу как сверху (v26–v27) */
+.mt9 { padding-bottom: var(--space-24) !important }
+/* Герой, «На TI 2026»: четыре одинаковые карточки 2×2, подпись в строку с цифрой (v29) */
+.hp .pltot.tm-tot { grid-template-columns: 1fr 1fr !important; gap: var(--space-6) !important }
+.hp .pltot.tm-tot > div { padding: var(--pad-card) !important; margin: 0 !important; grid-column: auto !important; display: grid !important; grid-template-columns: auto 1fr !important; align-items: baseline !important; column-gap: var(--space-8) !important }
+.hp .pltot.tm-tot > div > dt { grid-column: 1 / -1 !important; margin: 0 !important; padding: 0 !important }
+.hp .pltot.tm-tot > div > dd, .hp .pltot.tm-tot > div > small { margin-bottom: 0 !important; padding: 0 !important; min-width: 0; white-space: nowrap }
+/* Турнир, «Плей-офф»: поле у самой сетки (v30) */
+.widget:has(> .brk__scroll) { padding: 0 !important }
+.widget:has(> .brk__scroll) > .widget__hd { padding: 0 var(--pad-block) !important }
+.brk__scroll { padding: var(--pad-block) var(--pad-block) var(--pad-block) var(--space-20) !important }
+.brk { padding: 0 !important; margin: 0 !important }
+/* Турнир, «Участники»: последняя колонка шире, значок не вылезает (v30) */
+.rost .tbl2__t col:last-child { width: 50px !important }

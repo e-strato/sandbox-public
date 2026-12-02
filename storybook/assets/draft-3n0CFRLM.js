@@ -1,0 +1,1 @@
+import{G as e}from"./gold-DgFad3K0.js";const i={8957527957:e[8957527957].picks_bans.map(a=>({hero:a.hero_id,pick:a.is_pick,team:a.team}))},m=a=>{let t=50;const o=[t];for(const s of a){const n=s.hero*37%11-5,c=s.pick?1.6:.5,r=s.team===0?1:-1;t=Math.max(18,Math.min(82,t+r*n*c)),o.push(Math.round(t))}return o},p=250,_=30;export{i as D,_ as a,p as b,m as d};

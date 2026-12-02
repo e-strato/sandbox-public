@@ -1,0 +1,124 @@
+/* Лаба cs-match v5 — центр CS2 (радар + лента + игроки) и табло. Цвета сторон — токены CS (решение 18.11). Иконки CS2 — маской, цвет — currentColor. */
+.cs-ct { --s: var(--c-side-cs-ct); } .cs-t { --s: var(--c-side-cs-t); }
+.cs-side { padding: 0 5px; border-radius: var(--radius-4); background: color-mix(in srgb, var(--s) 22%, transparent); color: var(--s); font: 600 10px/16px var(--font-sans); font-style: normal; }
+.csi { display: inline-block; flex: none; background: currentColor; -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; vertical-align: middle; }
+
+/* v6: вкладка карты — как у Доты, до низа окна (без прокрутки страницы); центр растягивается, строка игроков — под ним */
+
+.csg { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--c-surface); }
+.csg-hd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 52px; padding: 0 var(--space-12); background: #0b0d11; }
+.csg-hd__t { display: flex; align-items: center; gap: var(--space-8); font: 600 14px/20px var(--font-sans); }
+.csg-hd__t em { color: var(--s); font: 700 22px/1 var(--font-mono); font-style: normal; }
+.csg-hd__t.is-r { flex-direction: row-reverse; }
+.csg-hd__t { box-shadow: inset 0 -2px 0 var(--s); height: 100%; }
+.csg-hd__mid { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; min-width: 120px; padding: 0 var(--space-16); background: #000; }
+.csg-hd__mid b { display: flex; align-items: center; gap: 6px; font: 700 18px/22px var(--font-mono); }
+.csg-hd__mid b.is-bomb { color: var(--c-danger); }
+.csg-hd__mid small { color: var(--c-text-3); font: 500 11px/14px var(--font-sans); }
+
+.csg-body { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; isolation: isolate; }
+/* v7: под лентой — радар карты, размыт и притушен (как фон-скриншот карты у HLTV) */
+.csg-body::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(../img/map/mirage.png) 30% 50% / 140% no-repeat, #0d1016; filter: blur(18px) brightness(.4); opacity: .35; }
+/* лента: новые сверху, как у HLTV — плашки по одной на событие */
+.csg-feed { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; padding: var(--space-12); list-style: none; overflow: auto; }
+.csg-ev { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 10px; border-radius: 4px; background: rgb(0 0 0 / .62); backdrop-filter: blur(4px); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--s, var(--c-text-3)) 55%, transparent); font: 600 13px/18px var(--font-sans); cursor: pointer; animation: csg-in .35s ease-out; }
+@keyframes csg-in { from { opacity: 0; transform: translateX(-8px); } }
+.csg-ev b { color: var(--s); }
+.csg-ev .csi { color: #fff; }
+.csg-ev--kill { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-danger) 55%, transparent); }
+.csg-ev:hover, .csg-ev.is-on { background: color-mix(in srgb, var(--c-text) 10%, transparent); }
+.csg-ev.is-dim { opacity: .35; }
+.csg-ev--over { box-shadow: inset 0 0 0 1.5px var(--s); color: var(--c-text); font-weight: 500; }
+.csg-ev--over b { color: var(--c-text); } .csg-ev--over em { color: var(--s); font-style: normal; font-weight: 600; }
+.csg-ev--bomb { --s: var(--c-danger); font-weight: 500; } .csg-ev--bomb > .csi { color: var(--c-danger); }
+.csg-ev--start { box-shadow: inset 0 0 0 1.5px var(--c-text-3); font-weight: 500; }
+.csg-ev--fact { max-width: 340px; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--c-side-cs-ct) 18%, #000); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-side-cs-ct) 60%, transparent); font-weight: 500; cursor: default; }
+.csg-ev--prev { opacity: .55; font-weight: 500; }
+
+/* радар */
+.csg-map { position: relative; height: 100%; aspect-ratio: 1; background: rgb(0 0 0 / .35); overflow: hidden; }
+.csg-map > img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; user-select: none; }
+.csg-shot { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.csg-shot line { stroke: #fff; stroke-width: .5; stroke-dasharray: 1.5 1; }
+.csg-p { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0; border: 0; background: none; color: #fff; transform: translate(-50%, -70%); transition: left .25s linear, top .25s linear; cursor: pointer; }
+.csg-p .csi--w { color: #fff; filter: drop-shadow(0 1px 1px #000); }
+.csg-p__a { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--s) 70%, #000); box-shadow: 0 0 0 2px var(--s); font: 700 9px/1 var(--font-sans); text-transform: uppercase; }
+.csg-p.is-hot .csg-p__a { box-shadow: 0 0 0 2px var(--s), 0 0 0 4px #fff; }
+.csg-p__x { width: 14px; height: 14px; margin-top: 8px; background: linear-gradient(45deg, transparent 42%, var(--s) 42%, var(--s) 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--s) 42%, var(--s) 58%, transparent 58%); }
+.csg-p.is-dead { transform: translate(-50%, -50%); }
+.csg-p__n { position: absolute; top: 100%; margin-top: 2px; padding: 0 4px; border-radius: 3px; background: #000; font: 600 10px/14px var(--font-sans); white-space: nowrap; }
+.csg-bomb { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--c-danger) 30%, transparent); color: var(--c-danger); transform: translate(-50%, -50%); animation: csg-bomb 1s ease-in-out infinite; }
+@keyframes csg-bomb { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-danger) 25%, transparent); } }
+.csg-ctl { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.csg-btn { height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: rgb(0 0 0 / .6); color: #fff; font: 600 12px/26px var(--font-sans); cursor: pointer; }
+.csg-btn:hover { background: rgb(0 0 0 / .85); }
+.csg-live { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 6px; background: rgb(0 0 0 / .6); color: #fff; font: 600 12px/26px var(--font-sans); }
+.csg-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c-danger); animation: csg-blink 1.4s infinite; }
+@keyframes csg-blink { 50% { opacity: .3; } }
+
+/* строка игроков (v7 — ближе к HUD CS: аватар, ник, полоска HP, оружие и деньги, K A D) */
+.csg-pls { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border-top: 1px solid var(--c-border); background: var(--c-border); }
+.csg-pl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 8px; background: linear-gradient(180deg, color-mix(in srgb, var(--s) 14%, var(--c-surface)), var(--c-surface) 70%); box-shadow: inset 0 2px 0 var(--s); }
+.csg-pl__p { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 6px 6px 5px; border: 0; border-radius: 6px; background: rgb(0 0 0 / .25); color: var(--c-text); text-align: center; cursor: pointer; }
+.csg-pl__p:hover, .csg-pl__p.is-hot { background: color-mix(in srgb, var(--s) 22%, rgb(0 0 0 / .25)); }
+.csg-pl__p.is-dead { opacity: .45; } .csg-pl__p.is-dead .csg-pl__a { filter: grayscale(1); }
+.csg-pl__a { position: relative; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--s) 45%, #000); box-shadow: 0 0 0 2px var(--s); font: 700 10px/1 var(--font-sans); text-transform: uppercase; }
+.csg-pl__a .csi { position: absolute; color: #fff; }
+.csg-pl__info { display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%; min-width: 0; }
+.csg-pl__info > b { overflow: hidden; font: 600 12px/14px var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
+.csg-pl__hp { position: relative; height: 10px; border-radius: 2px; background: rgb(255 255 255 / .08); overflow: hidden; }
+.csg-pl__hp i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--c-success) 70%, transparent); transition: width .3s; }
+.csg-pl__hp i.is-low { background: var(--c-danger); }
+.csg-pl__hp em { position: absolute; right: 3px; top: 0; font: 700 8px/10px var(--font-mono); font-style: normal; }
+.csg-pl__eq { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 12px; }
+.csg-pl__eq .csi { color: var(--c-text-2); }
+.csg-pl__eq small { margin-left: auto; color: var(--c-success); font: 600 10px/12px var(--font-mono); }
+.csg-pl__kad { display: flex; justify-content: center; gap: 6px; color: var(--c-text); font: 600 11px/12px var(--font-mono); }
+.csg-pl__kad small { margin-left: 1px; color: var(--c-text-3); font: 500 8px/12px var(--font-sans); }
+
+/* табло */
+.csb { display: flex; flex-direction: column; padding: 0 var(--space-12) var(--space-12); }
+.csb-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 32px; color: var(--c-text-3); font: 500 12px/16px var(--font-sans); }
+.csb-top span:last-child { text-align: right; }
+.csb-top b { font: 700 18px/1 var(--font-mono); } .csb-top em { color: var(--s); font-style: normal; }
+.csb-t { border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--s) 14%, transparent); }
+.csb-hd, .csb-r { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 24px) 34px 40px; gap: 6px; align-items: center; padding: 0 var(--space-8); text-align: right; }
+.csb-hd { height: 32px; background: color-mix(in srgb, var(--s) 45%, transparent); font: 500 11px/14px var(--font-sans); }
+.csb-name { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; font: 600 13px/16px var(--font-sans); text-align: left; white-space: nowrap; }
+.csb-r { width: 100%; height: 28px; border: 0; border-top: 1px solid color-mix(in srgb, #000 30%, transparent); background: none; color: var(--c-text); font: 500 12px/16px var(--font-sans); cursor: pointer; }
+.csb-r b { text-align: left; font-weight: 600; }
+.csb-r:hover, .csb-r.is-hot { background: color-mix(in srgb, var(--c-text) 7%, transparent); }
+.csb-strip { display: flex; flex-direction: column; padding: 4px 0; }
+.csb-strip__row { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); }
+.csb-strip__row + .csb-strip__row { border-top: 1px solid var(--c-border); }
+.csb-c { display: grid; place-items: center; height: 20px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.csb-c > span { display: grid; place-items: center; color: var(--s); }
+.csb-c.is-half { border-left: 1px solid var(--c-border); }
+.csb-c:disabled { cursor: default; }
+.csb-c:not(:disabled):hover { background: color-mix(in srgb, var(--c-text) 7%, transparent); }
+.csb-c.is-sel { background: color-mix(in srgb, var(--c-text) 10%, transparent); }
+.csb-c.is-live { box-shadow: inset 0 0 0 1px var(--c-danger); }
+
+@media (max-width: 800px) {
+  .map:has(.csg) { height: auto !important; } .map:has(.csg) .map__stage { flex: none; height: auto; min-height: 0; }
+  .csg-body { grid-template-columns: minmax(0, 1fr); }
+  .csg-map { width: 100%; height: auto; order: -1; }
+  .csg-feed { max-height: 260px; }
+  .csg-pls { grid-template-columns: minmax(0, 1fr); }
+  .csg-pl + .csg-pl { border-left: 0; border-top: 1px solid var(--c-border); }
+  .csg { position: static; }
+}
+/* радар крупнее: у картинки пустые поля по краям */
+.csg-map > img { inset: -9%; width: 118%; height: 118%; }
+
+/* гранаты на радаре */
+.csg-nade { position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; animation: csg-nade .5s ease-out; }
+.csg-nade--smoke { background: radial-gradient(circle, rgb(200 205 215 / .75), rgb(160 165 175 / .45) 60%, transparent 72%); }
+.csg-nade--molly { width: 6%; background: radial-gradient(circle, rgb(255 140 40 / .8), rgb(255 80 20 / .45) 55%, transparent 72%); animation: csg-nade .5s ease-out, csg-fire .6s ease-in-out infinite alternate; }
+@keyframes csg-nade { from { transform: translate(-50%, -50%) scale(.3); opacity: 0; } }
+@keyframes csg-fire { to { filter: brightness(1.3); } }
+/* лента раундов в табло: половины раздельно, иконки 10 */
+.csb-strip__row { gap: 0; }
+.csb-c.is-half { margin-left: 4px; }
+.csg-hd__mid small { white-space: nowrap; }
+@media (max-width: 800px) { .csg-hd__mid { min-width: 0; padding: 0 8px; } .csg-hd__t { gap: 4px; font-size: 13px; } }

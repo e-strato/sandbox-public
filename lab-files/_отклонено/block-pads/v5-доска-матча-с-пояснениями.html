@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- v5: доска «До / После» матча с пояснениями — что за блок, какое правило, что поменялось; правая колонка («Прогнозы», «Медиа») на месте; поля ровно 12 / 16; снимки — _board5/ -->
+<title>v5 · Доска матча с пояснениями</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 24px 32px 48px; background: #171717; color: #e8e8ea; font: 14px/1.45 system-ui, -apple-system, sans-serif; }
+h1 { margin: 0 0 8px; font-size: 20px; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 28px; }
+.rules div { padding: 12px 14px; border-radius: 10px; background: #222225; color: #b8b8bd; } .rules b { color: #fff; }
+.lg { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+section { margin: 0 0 28px; padding: 16px; border-radius: 12px; background: #1d1d20; }
+.hd { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+h3 { margin: 0; font-size: 16px; } h3 span { margin-right: 6px; color: #8e8e93; font-weight: 400; font-size: 13px; } .hd p { margin: 0; color: #9a9aa0; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; min-width: 0; }
+figure { margin: 0; min-width: 0; } figcaption { margin-bottom: 6px; font-weight: 600; color: #b8b8bd; }
+img { display: block; max-width: 100%; height: auto; border-radius: 8px; background: #000; }
+aside ul { margin: 0; padding: 0; list-style: none; font: 13px/1.9 ui-monospace, monospace; }
+li.ok b, li.ok { color: #3dd68c; } li.bad, li.bad b { color: #ff6369; }
+.note { margin: 10px 0 0; color: #9a9aa0; font-size: 13px; }
+@media (max-width: 1000px) { .body { grid-template-columns: 1fr; } .rules { grid-template-columns: 1fr; } }
+</style></head><body>
+<h1>Матч — поля блоков: как сейчас и как будет</h1>
+<div class="rules">
+<div><b>Поле</b> — от края плашки до содержимого (текст, значок, вложенная плашка). Где содержимое по центру или прижато к другому краю — это не поле, не трогаем.</div>
+<div><b>Большие блоки</b> (основная колонка, обложка) — <b>16</b>. <b>Маленькие</b> (правая колонка, плитки) — <b>12</b>. Шапка виджета — одна высота <b>48</b>, отступ слева — как поле блока.</div>
+<div><span class="lg" style="background:#30a46c"></span>по правилу <span class="lg" style="background:#e5484d;margin-left:10px"></span>иначе — на картинках закрашены поля. Справа у каждого блока — что было → что стало.</div>
+</div>
+<section><div class="hd"><h3><span>Матч · до начала</span> Обложка матча</h3><p>Большой блок (основная колонка, обложка) → <b>16</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-0-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-0-after.png" alt=""></figure></div>
+<aside><ul><li class="bad">→ справа: 20</li></ul><p class="note">Справа 20 — «О турнире» и трансляции прибиты к краю абсолютом, в лабе не сдвинуть; в компоненте — 16. Слева — команды по центру, сверху и снизу — содержимое по центру по высоте: это не поле.</p></aside></div></section>
+<section><div class="hd"><h3><span>Матч · до начала</span> Плитка сравнения · 11-еvs3-е</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-1-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-1-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">↑ сверху: 13 → <b>12</b></li><li class="ok">← слева: 16 → <b>12</b></li><li class="ok">→ справа: 16 → <b>12</b></li><li class="ok">↓ снизу: 12</li></ul></aside></div></section>
+<section><div class="hd"><h3><span>Матч · до начала</span> Плитка сравнения · 4–3vs5–1</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-2-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-2-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">↑ сверху: 13 → <b>12</b></li><li class="ok">← слева: 16 → <b>12</b></li><li class="ok">→ справа: 16 → <b>12</b></li><li class="ok">↓ снизу: 12</li></ul></aside></div></section>
+<section><div class="hd"><h3><span>Матч · до начала</span> Плитка сравнения · 58%vs77%</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-3-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-3-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">↑ сверху: 13 → <b>12</b></li><li class="ok">← слева: 16 → <b>12</b></li><li class="ok">→ справа: 16 → <b>12</b></li><li class="ok">↓ снизу: 12</li></ul></aside></div></section>
+<section><div class="hd"><h3><span>Матч · до начала</span> Плитка сравнения · Форма</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-4-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-4-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">↑ сверху: 13 → <b>12</b></li><li class="ok">← слева: 16 → <b>12</b></li><li class="ok">↓ снизу: 20 → <b>12</b></li></ul></aside></div></section>
+<section><div class="hd"><h3><span>Матч · до начала</span> Основной блок · «О серии»</h3><p>Большой блок (основная колонка, обложка) → <b>16</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-5-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-5-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">← слева: 12 → <b>16</b></li><li class="ok">↓ снизу: 24 → <b>16</b></li></ul><p class="note">Сверху — от вкладок «О серии» до «Превью серии»: было 44 (32 + 12), стало поле блока 16.</p></aside></div></section>
+<section><div class="hd"><h3><span>Матч · до начала</span> Прогнозы · правая колонка</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-6-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-6-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">← слева: 14 → <b>12</b></li><li class="ok">→ справа: 14 → <b>12</b></li><li class="ok">↓ снизу: 24 → <b>12</b></li></ul></aside></div></section>
+<section><div class="hd"><h3><span>Матч · до начала</span> Медиа · правая колонка</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/pre0-7-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/pre0-7-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">← слева: 12</li><li class="ok">→ справа: 12</li></ul><p class="note">Снизу — лента карточек уходит за край (листается), это не поле.</p></aside></div></section>
+<section><div class="hd"><h3><span>Матч · идёт</span> Обложка матча</h3><p>Большой блок (основная колонка, обложка) → <b>16</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/live-0-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/live-0-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">← слева: 19 → <b>16</b></li><li class="ok">→ справа: 16</li></ul><p class="note">Шапка матча при прокрутке (60): по высоте — центр, сверху и снизу не поле.</p></aside></div></section>
+<section><div class="hd"><h3><span>Матч · идёт</span> Основной блок · «О серии»</h3><p>Большой блок (основная колонка, обложка) → <b>16</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/live-1-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/live-1-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">← слева: 4 → <b>16</b></li><li class="ok">→ справа: 4 → <b>16</b></li><li class="ok">↓ снизу: 28 → <b>16</b></li></ul></aside></div></section>
+<section><div class="hd"><h3><span>Матч · идёт</span> Прогнозы · правая колонка</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/live-2-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/live-2-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">← слева: 14 → <b>12</b></li><li class="ok">→ справа: 14 → <b>12</b></li><li class="ok">↓ снизу: 24 → <b>12</b></li></ul></aside></div></section>
+<section><div class="hd"><h3><span>Матч · идёт</span> Медиа · правая колонка</h3><p>Маленький блок (правая колонка, плитки) → <b>12</b></p></div>
+<div class="body"><div class="pair"><figure><figcaption>До</figcaption><img src="../../block-pads/_board5/live-3-before.png" alt=""></figure><figure><figcaption>После</figcaption><img src="../../block-pads/_board5/live-3-after.png" alt=""></figure></div>
+<aside><ul><li class="ok">← слева: 12</li><li class="ok">→ справа: 12</li></ul><p class="note">Снизу — лента карточек уходит за край (листается), это не поле.</p></aside></div></section>
+</body></html>

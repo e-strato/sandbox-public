@@ -1,48 +1,50 @@
-/** Лаба cs-match v5 (186-19): блок под центром вместо строки команд Dota — табло как у HLTV Scoreboard (дирижёр 30.11: «вот это начальнику понравилось, мне тоже»).
- *  Сверху — команда за CT, снизу — за T; между ними лента раундов: иконка — в строке победителя, цветом его стороны (череп — все убиты, взрыв — бомба, кусачки — обезвредили, часы — время).
- *  Клик по раунду — центр показывает этот раунд (лента и радар); идущий раунд — рамкой. Клик по игроку — выделен везде.
- *  v6 (дирижёр 30.11: «страница не скроллится, как с Дотой; таблицу — в правую колонку»): виджет правой колонки вместо «Медиа» (MatchMedia, алиас сборки), колонки ужаты под 360. */
-import { TeamLogo } from '@/atoms/TeamLogo'
+/** Лаба cs-match (186-19): правая колонка страницы матча CS2 — вместо «Медиа» (MatchMedia, алиас сборки). v5–v7 — old/CsBoard-v7.tsx.
+ *  v8–v10 (дирижёр 30.11 по v7: «таблицы в правой колонке лежат не по правилам таблицы — аккуратнее»): табло — наша таблица TableWidget (ядро, правила таблиц):
+ *  «Игрок» — фото и ник, подпись — команда и сторона; K — главная цифра; A, D, ADR, KAST плашкой; команды — двумя зонами с чертой (сортировка по умолчанию — CT первыми).
+ *  Над табло — виджет «Раунды»: лента раундов как у HLTV (иконка — в строке победителя, цветом его стороны), клик — центр показывает раунд. В v9 лента — под центром, здесь только табло. */
 import { Widget } from '@/atoms/Widget'
-import { PLAYERS, ROUNDS, LIVE_ROUND, TEAMS, MAP_NAME, REASON, STATS, sideOf, type Team } from './csRound'
-import { setCs, goLive } from './csStore'
-import { useRoundView, TEAM_OD, Ic } from './CsGraph'
+import { TableWidget, type Column, type SortState } from '@/common/DataTable'
+import { PLAYERS, STATS, LIVE_ROUND, TEAMS, MAP_NAME, sideOf, type Player } from './csRound'
+import { setCs } from './csStore'
+import { RoundStrip, V, useRoundView } from './CsGraph'
+import { CsPred } from './CsPred'
+import { MatchMedia as Media, type MediaItem } from '@/engine/match/MatchMedia/v1/MatchMedia'
 
-const ICON = { elim: 'icon_skull_default', bomb: 'icon_bomb_explosion_default', defuse: 'icon_defuse_default', time: '' } as const
-const Clock = () => <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l3.6 2.1-1 1.7L11 13.5V7Z" /></svg>
+const DEF: SortState = { key: 'who', dir: 1 }
 
-export function MatchMedia() {
+/** v64: медиа — моменты этой серии CS (у Доты там PARIVISION и Рошан) ‼️ пример */
+const CS_MEDIA: MediaItem[] = [
+  { kind: 'moment', tag: 'Map 1', time: '13:9', title: 'FaZe берут свой Mirage', sub: 'jcobbb — 27 убийств', c1: '#2dd4bf', c2: '#7c5cff' },
+  { kind: 'moment', tag: 'Map 2', time: '10:13', title: 'MongolZ сравнивают на Inferno', sub: 'bLitz — эйс в 21-м раунде', c1: '#c9ced6', c2: '#7c5cff' },
+  { kind: 'moment', tag: 'Map 3', time: 'R16', title: 'frozen — клатч 1 на 2', sub: 'FaZe ведут на Dust2 9:7', c1: '#c9ced6', c2: '#2dd4bf' },
+  { kind: 'fact', tag: 'Факт', title: 'FaZe — 4 из 5 серий на IEM Cologne', sub: 'Mirage — 71 % побед за 3 месяца', c1: '#2dd4bf', c2: '#7c5cff' },
+]
+export function MatchMedia(_: { state?: unknown }) {
   const { s, score } = useRoundView()
-  const side = sideOf(s.round), now = sideOf(LIVE_ROUND)
-  const table = (x: Team) => (
-    <div className={'csb-t cs-' + now[x]}>
-      <div className="csb-hd"><span className="csb-name"><TeamLogo team={TEAM_OD[x]} size={16} />{TEAMS[x].tag}</span>
-        <span title="Убийства (в голову)">K</span><span title="Помощь">A</span><span title="Смерти">D</span><span>ADR</span><span>KAST</span></div>
-      {PLAYERS.filter((p) => p.team === x).map((p) => { const t = STATS[p.nick]
-        return (
-          <button key={p.nick} type="button" className={'csb-r' + (s.focus === p.nick ? ' is-hot' : '')} onClick={() => setCs({ focus: s.focus === p.nick ? null : p.nick })}>
-            <b>{p.nick}</b><span className="num" title={`в голову ${t.hs}`}>{t.k}</span><span className="num">{t.a}</span><span className="num">{t.d}</span><span className="num">{Math.round(t.adr)}</span><span className="num">{Math.round(t.kast)}%</span>
-          </button>)
-      })}
-    </div>)
-  const ctTeam: Team = now.a === 'ct' ? 'a' : 'b', tTeam: Team = ctTeam === 'a' ? 'b' : 'a'
-  const strip = (x: Team) => (
-    <div className="csb-strip__row">
-      {Array.from({ length: 24 }, (_, i) => { const r = ROUNDS[i], n = i + 1, live = n === LIVE_ROUND
-        return (
-          <button key={n} type="button" disabled={!r && !live} className={'csb-c' + (i === 12 ? ' is-half' : '') + (n === s.round ? ' is-sel' : '') + (live ? ' is-live' : '')}
-            onClick={() => live ? goLive() : setCs({ round: n, live: false, hover: null })} title={r ? `Раунд ${n} · ${TEAMS[r.win].tag} · ${REASON[r.reason]} · ${r.score[0]}:${r.score[1]}` : live ? `Раунд ${n} · идёт` : undefined}>
-            {r && r.win === x && <span className={'cs-' + sideOf(n)[x]}>{r.reason === 'time' ? <Clock /> : <Ic n={ICON[r.reason]} s={10} />}</span>}
-          </button>)
-      })}
-    </div>)
+  const now = sideOf(LIVE_ROUND)
+  // CT — первыми (как у HLTV); внутри команды — по убийствам
+  const ord = (p: Player) => (now[p.team] === 'ct' ? 0 : 1000) - STATS[p.nick].k
+  const cols: Column<Player>[] = [
+    { key: 'who', label: 'Игрок', pin: true, width: 150, sort: ord,
+      cell: (p) => ({ start: { t: 'photo', player: 'cs-' + p.nick }, main: { t: 'text', text: p.nick, sub: `${TEAMS[p.team].tag} · ${now[p.team].toUpperCase()}` } }) },
+    { key: 'k', phoneWidth: 30, label: 'K', width: 34, sort: (p) => STATS[p.nick].k, cell: (p) => ({ main: { t: 'num', value: STATS[p.nick].k, main: true } }) },
+    { key: 'a', phoneWidth: 28, label: 'A', width: 30, sort: (p) => STATS[p.nick].a, cell: (p) => ({ main: { t: 'num', value: STATS[p.nick].a } }) },
+    { key: 'd', phoneWidth: 28, label: 'D', width: 30, sort: (p) => STATS[p.nick].d, cell: (p) => ({ main: { t: 'num', value: STATS[p.nick].d } }) },
+    { key: 'adr', phoneWidth: 36, label: 'ADR', width: 40, sort: (p) => STATS[p.nick].adr, cell: (p) => ({ main: { t: 'num', value: Math.round(STATS[p.nick].adr) } }) },
+    { key: 'kast', phoneWidth: 48, label: 'KAST', width: 50, sort: (p) => STATS[p.nick].kast, cell: (p) => ({ main: { t: 'pct', value: Math.round(STATS[p.nick].kast) } }) },
+  ]
+  const tTeam = now.a === 'ct' ? 'b' : 'a'
   return (
-    <Widget title="Табло" icon="wd-chart" tone="blue" fluid className="csb-w">
-    <section className="csb">
-      <div className="csb-top"><span>R: {s.round} · {MAP_NAME}</span><b className="num"><em className={'cs-' + side.a}>{score[0]}</em>:<em className={'cs-' + side.b}>{score[1]}</em></b><span>{s.round === LIVE_ROUND ? 'Идёт' : 'Сыгран'}</span></div>
-      {table(ctTeam)}
-      <div className="csb-strip" aria-label="Раунды карты">{strip(ctTeam)}{strip(tTeam)}</div>
-      {table(tTeam)}
-    </section>
-    </Widget>)
+    <>
+      {V >= 41 && <CsPred />}
+      {V >= 46 && <Media state="live" items={V >= 64 ? CS_MEDIA : undefined} />}
+      {V !== 9 && V < 41 && (
+        <Widget title="Раунды" icon="wd-history" tone="blue" fluid className="csw-rounds"
+          actions={<span className="csw-sc num">{MAP_NAME} · <b>{score[0]}:{score[1]}</b></span>}>
+          <div className="csw-pad"><RoundStrip size={12} /></div>
+        </Widget>)}
+      {V < 45 && <TableWidget title="Табло" sub={`Раунд ${s.round}`} rows={PLAYERS} rowKey={(p) => p.nick} columns={cols} def={DEF} narrow
+        zones={{ zones: [{ after: 5, label: TEAMS[tTeam].name }] }}
+        onRowClick={(p) => setCs({ focus: s.focus === p.nick ? null : p.nick })} />}
+    </>)
 }

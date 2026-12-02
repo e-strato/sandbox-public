@@ -129,6 +129,7 @@ button, input { font: inherit; color: inherit; }
 .btn--secondary { background: #18181b; color: var(--text); }
 .btn--secondary:hover { background: #27272a; }
 .lg-wide { width: 100%; margin-top: 16px; }
+.lg-wide svg { width: 18px; height: 18px; flex: none; }   /* v11: значок Telegram в кнопке */
 .is-ours .lg-card { background: #09090bf0; box-shadow: 0 0 0 1px #27272a, 0 30px 80px -20px #000; }
 .is-ours .lg-brand small { background: #3f238b; color: #fff; }
 .lg-in { position: relative; display: flex; align-items: center; height: 42px; margin-top: 8px; padding: 0 12px; gap: 10px; border-radius: 10px; background: #18181b; box-shadow: inset 0 0 0 1px #27272a; transition: box-shadow .15s; }
@@ -184,7 +185,8 @@ button, input { font: inherit; color: inherit; }
 <script>
 (() => {
   const q = new URLSearchParams(location.search)
-  const V = q.get('v') || 'led', STD = (q.get('f') || '').startsWith('std'), WAVES = q.get('f') === 'std-waves', CLEAN = q.get('f') === 'clean' || STD, REG = q.get('f') === 'reg' || CLEAN, OURS = q.get('f') === 'ours' || REG, PWD = q.get('f') === 'pwd' || OURS   // v5: вход логином и паролем, без Steam / Google / Telegram
+  const TG = q.get('f') === 'tg-waves'   // v11 (204-10): вход только через Telegram, регистрация — код приглашения → Telegram
+  const V = q.get('v') || 'led', STD = (q.get('f') || '').startsWith('std') || TG, WAVES = q.get('f') === 'std-waves' || TG, CLEAN = q.get('f') === 'clean' || STD, REG = q.get('f') === 'reg' || CLEAN, OURS = q.get('f') === 'ours' || REG, PWD = q.get('f') === 'pwd' || OURS   // v5: вход логином и паролем, без Steam / Google / Telegram
   let step = +(q.get('step') || 1)
   const SEATS = 10, TAKEN = 6, ME = 7, CODE = 'GS7K24'
   const root = document.getElementById('lg')
@@ -198,6 +200,22 @@ button, input { font: inherit; color: inherit; }
   const BRAND = `<div class="lg-brand"><img src="${MARK}" alt="" />GoatScout<small>BETA</small></div>`
   const IU = '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 4.5V20h14v-1.5C19 16 16 14 12 14Z"/></svg>', IL = '<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>', EYE = '<svg viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>'
   const card = () => { const brand = CLEAN ? '' : BRAND
+    if (TG) {   // v11: без логина и пароля — Telegram и есть аккаунт; код приглашения — только при первом входе
+      const tgw = ic.tg.replace('fill="#2AABEE"', 'fill="currentColor"')
+      if (step === 1) return `<div class="lg-card lg-step">${brand}
+      <h1 class="lg-h">Вход</h1><p class="lg-sub">Вход — только через Telegram. Туда же придут уведомления о матчах.</p>
+      <button class="btn btn--primary btn--md lg-wide" data-open>${tgw}Войти через Telegram</button>
+      <p class="lg-foot">Нет аккаунта? <a href="#" data-go="2">Зарегистрироваться</a></p></div>`
+      if (step === 2) return `<div class="lg-card lg-step">${brand}
+      <h1 class="lg-h">Регистрация</h1><p class="lg-sub">Только по приглашению — введите код.</p>
+      <div class="lg-code">${[0, 1, 2].map((i) => `<span>${CODE[i]}</span>`).join('')}<i></i>${[3, 4, 5].map((i) => `<span class="${i === 4 ? 'on' : ''}">${i < 4 ? CODE[i] : ''}</span>`).join('')}</div>
+      <button class="btn btn--primary btn--md lg-wide" data-go="3">Продолжить</button>
+      <p class="lg-foot">Уже есть аккаунт? <a href="#" data-go="1">Войти</a></p></div>`
+      return `<div class="lg-card lg-step">${brand}
+      <h1 class="lg-h">Регистрация</h1><p class="lg-sub">Код принят. Подтвердите вход в Telegram — дальше входите одной кнопкой.</p>
+      <button class="btn btn--primary btn--md lg-wide" data-open>${tgw}Продолжить в Telegram</button>
+      <p class="lg-foot">Регистрируясь, вы принимаете <a href="#">условия</a>.</p></div>`
+    }
     if (REG) {   // v7: вход — только логин и пароль; регистрация — код приглашения → логин и пароль; дальше сразу открывается сайт
       if (step === 1) return `<div class="lg-card lg-step">${brand}
       <h1 class="lg-h">Вход</h1>

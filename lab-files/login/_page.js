@@ -10,7 +10,7 @@
   addEventListener('message', (e) => { if (e.data && e.data.loginStep) step = String(e.data.loginStep) })
   window.LAB = { view: 'toolbar', flows: () => [], go() {}, cur: () => ({ f: 0, i: 0 }),
     axes: () => [
-      { key: 'step', name: 'Шаг', value: step, options: [{ v: '1', label: 'Вход' }, { v: '2', label: (b.dataset.f || '').startsWith('std') ? 'Регистрация: код' : 'Код приглашения' }, { v: '3', label: (b.dataset.f || '').startsWith('std') ? 'Регистрация: логин и пароль' : ['reg', 'clean'].includes(b.dataset.f || '') ? 'Логин и пароль' : 'Готово' }] },
+      { key: 'step', name: 'Шаг', value: step, options: [{ v: '1', label: 'Вход' }, { v: '2', label: (b.dataset.f || '').startsWith('std') || b.dataset.f === 'tg-waves' ? 'Регистрация: код' : 'Код приглашения' }, { v: '3', label: b.dataset.f === 'tg-waves' ? 'Регистрация: Telegram' : (b.dataset.f || '').startsWith('std') ? 'Регистрация: логин и пароль' : ['reg', 'clean'].includes(b.dataset.f || '') ? 'Логин и пароль' : 'Готово' }] },
       { key: 'view', name: 'Вид', value: view, options: [{ v: 'desk', label: 'Компьютер 1440' }, { v: 'phone', label: 'Телефон 390' }] }],
     set(k, x) { if (k === 'view') view = x; if (k === 'step') step = x; apply() }, toggles: () => [], toggle() {}, caption: () => '' }
   apply()

@@ -1,0 +1,6 @@
+/* Лаба tag-size (дирижёр 01.12). Сейчас «Участники» (Roster v5) берут тег игрока S, но подменяют: фото 24 (своя обёртка .rb__av), справа 6 (.rd__tag).
+   Штатно по EntityTag.css: S — фото 16, промежуток 4, поля 2 9 2 2 · L — фото 22, промежуток 6, поля 2 9 2 2 (у игрока справа всегда 9). Имя не трогаем. */
+html[data-ts="l"] .rd__tag.etag { --etag-pic: 22px !important; gap: 6px !important; padding: 2px 9px 2px 2px !important; }
+html[data-ts="s"] .rd__tag.etag { --etag-pic: 16px !important; gap: 4px !important; padding: 2px 9px 2px 2px !important; }
+html[data-ts] .rd__tag .rb__av { width: var(--etag-pic) !important; height: var(--etag-pic) !important; }
+html[data-ts] .rd__tag .rb__av :is(.player-photo, .player-photo__img, img) { width: var(--etag-pic) !important; height: var(--etag-pic) !important; border-radius: 50% !important; }

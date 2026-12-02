@@ -1,0 +1,27 @@
+/* (D) Отступы внутри блоков, v1 — правка по компонентам: одно поле 12 (--pad-block / --pad-card) там, где оно задаётся.
+   Поле — от края блока до строки (ряда, ячейки), а не до «чернил»: высота строки — её собственное дело, как в таблице. */
+
+/* Шапки виджетов (у тех, где поле у шапки своё): справа как слева */
+.widget:not(.widget--card) > .widget__hd { padding-inline: var(--pad-block) !important }
+
+/* «Новости» справа: строки — поле блока */
+.news-row { padding-inline: var(--pad-block) !important }
+
+/* «Матчи»: тёмная карточка матча — поле карточки */
+.mc__l { padding: var(--pad-card) var(--pad-card) var(--space-8) !important }
+
+/* Таблицы: первая и последняя ячейка — поле блока */
+.widget table tr > :first-child { padding-left: var(--pad-block) !important }
+.widget table tr > :last-child { padding-right: var(--pad-block) !important }
+.trf__ft { padding: var(--pad-block) !important }
+
+/* Списки в карточках-виджетах: своё лишнее поле 4–6 убрано — край задаёт виджет */
+.pla, .plr, .hp-tm, .hp-sides, .pltot.tm-tot { padding: 0 !important }
+.pla > *, .hp-tm > li, .plr > li { padding-inline: 0 !important }
+
+/* «Плей-офф»: карточка матча — поле карточки */
+.brk-m { padding-left: 0 !important }
+.brk-m__hd { padding-inline: var(--pad-card) !important }
+
+/* «О серии» → «Игроки»: строки — поле карточки, колонки героев как были (ники не режем) */
+.sst__card:not(.sst__mid) > .sst__row { padding-inline: var(--pad-card) !important }

@@ -1,0 +1,389 @@
+/* Лаба 195-1 «(D) Матч — состояния», v3–v5 — добавки к шапке-обложке матча (pcv / mcv — из продукта). Стили v1–v2 — _v1v2/ms.css.
+   Обложка той же высоты (v4 — на 16 выше под рельс); при прокрутке всё лишнее уходит, как плитки у PageCover. Цвет — только у состояния и сторон. */
+.ms { --tone: var(--c-text); }
+.ms.tone-live { --tone: var(--c-live); }
+.ms.tone-warn { --tone: var(--c-gold); }
+.ms.tone-bad { --tone: var(--c-danger); }
+.ms.tone-dim { --tone: var(--c-text-3); }
+
+/* общее: слово вместо часов, старое время */
+.ms-kick { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.ms-old { font: var(--num-caption-1); color: var(--c-text-3); }
+.ms-big { font: 700 calc(22px - var(--p) * 6px)/1.1 var(--font-sans); color: var(--c-text); white-space: nowrap; }   /* вне-токенов: ужимается при прокрутке, как названия команд в MatchCover */
+.is-cancel .ms-big { color: var(--tone); }
+.is-delay .mcv-flip > span, .is-moved .mcv-flip > span { color: var(--tone); }
+.is-cancel .mcv-side--b .mcv-logo { opacity: .45; }
+
+/* причина / событие — чипом в строке турнира */
+.ms-why { max-width: 200px; color: var(--tone); }   /* длинная причина — многоточием, целиком в подсказке: не заезжает под «О турнире» */
+.ms-why > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tone-dim .ms-why, .tone-on .ms-why { color: var(--c-text-2); }
+
+/* ── v3 · Табло: капсула в центре светится цветом состояния, фон обложки подкрашен ── */
+.ms3-tint { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 120% at 50% 0%, color-mix(in srgb, var(--tone) 22%, transparent), transparent 70%); opacity: calc(1 - var(--p) * .6); }
+.tone-on .ms3-tint, .tone-dim .ms3-tint { opacity: 0; }
+.ms3-cap { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: calc((1 - var(--p)) * 6px) calc(14px - var(--p) * 6px); border-radius: var(--radius-12);   /* вне-токенов: поля капсулы ужимаются при прокрутке */
+  background: color-mix(in srgb, var(--c-page) 55%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent), 0 0 24px color-mix(in srgb, var(--tone) 22%, transparent); }
+.ms3-cap__top, .ms3-cap__sub { display: inline-flex; align-items: center; gap: var(--space-4); max-height: calc((1 - var(--p)) * 16px); overflow: hidden; opacity: calc(1 - var(--p) * 2); white-space: nowrap; }
+.ms3-cap__top { font: var(--type-caption-2-strong); color: var(--tone); }
+.tone-on .ms3-cap__top { color: var(--c-text); }
+.ms3-cap__top s { margin-left: var(--space-2); font: var(--num-caption-2); color: var(--c-text-3); }
+.ms3-cap__sub { font: var(--type-caption-2); color: var(--c-text-2); }
+.ms3-cap__main { display: flex; align-items: center; }
+.tone-live .ms3-cap__top svg { animation: ms-pulse 1.6s ease-in-out infinite; }
+@keyframes ms-pulse { 50% { opacity: .35; } }
+.ms3-pips { display: inline-flex; gap: 3px; }
+.ms3-pip { display: inline-grid; place-items: center; min-width: 30px; height: calc(26px - var(--p) * 6px); padding: 0 var(--space-4); border-radius: var(--radius-4); background: var(--c-control); font: var(--type-micro); color: var(--c-text-2); }
+.ms3-pip.is-ban { color: var(--c-text-3); text-decoration: line-through; }
+.ms3-pip.is-pick { box-shadow: inset 0 0 0 1px var(--c-text-2); color: var(--c-text); }
+.ms3-pip.is-now { background: var(--c-text); color: var(--c-page); animation: ms-pulse 1.6s ease-in-out infinite; }
+.ms3-pip.is-wait { background: none; box-shadow: inset 0 0 0 1px var(--c-border); color: var(--c-text-3); }
+
+/* ── v4 · Рельс этапов: внизу обложки — путь матча значками ── */
+.ms--rail .pcv-card { height: calc(156px - var(--p) * 96px); padding-bottom: calc((1 - var(--p)) * 22px); }   /* вне-токенов: высота обложки (PageCover 140) + место под рельс */
+.ms--rail .mcv-about { top: calc(50% + (1 - var(--p)) * 22px); }   /* вне-токенов: кнопки — в строке турнира, как в MatchCover */
+.ms4-rail { position: absolute; left: 0; right: 0; bottom: var(--space-10); display: flex; justify-content: center; align-items: center; opacity: calc(1 - var(--p) * 2.2); pointer-events: none; }
+.ms4-seg { display: inline-flex; align-items: center; }
+.ms4-line { position: relative; width: 20px; height: 2px; background: var(--c-border); }
+.ms4-line.is-past { background: var(--c-text-3); }
+.ms4-line.is-stretch { width: 48px; height: 0; background: none; border-top: 2px dashed var(--tone); }
+.ms4-line em { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); font: var(--num-micro); font-style: normal; color: var(--tone); white-space: nowrap; }
+.ms4-node { display: inline-flex; align-items: center; gap: var(--space-4); height: 20px; padding: 0 var(--space-6); border-radius: var(--radius-full); font: var(--type-caption-2); color: var(--c-text-3); white-space: nowrap; }
+.ms4-node.is-past { color: var(--c-text-2); }
+.ms4-node.is-now { background: color-mix(in srgb, var(--tone) 18%, var(--c-control)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 60%, transparent); font: var(--type-caption-2-strong); color: var(--c-text); }
+.tone-live .ms4-node.is-now svg, .tone-warn .ms4-node.is-now svg, .tone-bad .ms4-node.is-now svg { color: var(--tone); }
+.tone-live .ms4-node.is-now svg { animation: ms-pulse 1.6s ease-in-out infinite; }
+.ms4-node.is-next { opacity: .7; }
+
+/* ── v5 · Значки у команд: что случилось с командой — у её названия; в центре — состояние над временем ── */
+.ms5-team { display: flex; flex-direction: column; gap: calc((1 - var(--p)) * 4px); min-width: 0; }   /* вне-токенов: отступ уходит при прокрутке */
+.mcv-side--a .ms5-team { align-items: flex-end; }
+.ms5-badges { display: flex; gap: var(--space-4); max-height: calc((1 - var(--p)) * 20px); overflow: hidden; opacity: calc(1 - var(--p) * 2); }
+.ms5-b { display: inline-flex; align-items: center; gap: var(--space-4); height: 20px; padding: 0 var(--space-6); border-radius: var(--radius-6); background: color-mix(in srgb, var(--c-text) 8%, transparent); font: var(--type-caption-2-strong); color: var(--c-text-2); white-space: nowrap; }
+.ms5-b.is-warn { background: color-mix(in srgb, var(--c-gold) 18%, transparent); color: var(--c-gold); }
+.ms5-b.is-bad { background: color-mix(in srgb, var(--c-danger) 18%, transparent); color: var(--c-danger); }
+.ms5-b.is-ct { background: color-mix(in srgb, var(--c-side-cs-ct) 25%, transparent); color: var(--c-side-cs-ct); }
+.ms5-b.is-t { background: color-mix(in srgb, var(--c-side-cs-t) 25%, transparent); color: var(--c-side-cs-t); }
+.ms5-b.is-radiant { background: color-mix(in srgb, var(--c-side-dota-radiant) 20%, transparent); color: var(--c-side-dota-radiant); }
+.ms5-b.is-dire { background: color-mix(in srgb, var(--c-side-dota-dire) 20%, transparent); color: var(--c-side-dota-dire); }
+.ms5-mid { display: flex; flex-direction: column; align-items: center; gap: calc((1 - var(--p)) * 4px); }   /* вне-токенов: отступ уходит при прокрутке */
+.ms5-state, .ms5-sub { display: inline-flex; align-items: center; gap: var(--space-4); max-height: calc((1 - var(--p)) * 16px); overflow: hidden; opacity: calc(1 - var(--p) * 2); white-space: nowrap; }
+.ms5-state { font: var(--type-caption-2-strong); color: var(--tone); }
+.tone-on .ms5-state { color: var(--c-text); }
+.tone-live .ms5-state svg { animation: ms-pulse 1.6s ease-in-out infinite; }
+.ms5-sub { font: var(--type-caption-2); color: var(--c-text-2); }
+.ms5-sub s { margin-right: var(--space-4); font: var(--num-caption-2); color: var(--c-text-3); }
+
+/* ── v6 · Один центральный блок: капсула 208 × 84 во всех состояниях, три строки, подробно — подсказкой ── */
+.ms--fixed .mcv-about { top: calc(50% + (1 - var(--p)) * 47px); }   /* вне-токенов: кнопки — ровно в строке турнира (капсула 84 + зазор 10 + строка 26) */
+.ms6 { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc((1 - var(--p)) * 2px); width: calc(208px - var(--p) * 64px); height: calc(84px - var(--p) * 48px);   /* вне-токенов: размер капсулы ужимается при прокрутке */
+  border-radius: var(--radius-12); background: color-mix(in srgb, var(--c-page) 55%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone6) 45%, transparent), 0 0 24px color-mix(in srgb, var(--tone6) 20%, transparent); cursor: help; }
+.ms6 { --tone6: var(--c-text-3); }
+.ms6.is-live { --tone6: var(--c-live); } .ms6.is-warn { --tone6: var(--c-gold); } .ms6.is-bad { --tone6: var(--c-danger); } .ms6.is-on { --tone6: var(--c-text-2); }
+.ms6:hover, .ms6:focus-visible { box-shadow: inset 0 0 0 1px var(--tone6), 0 0 28px color-mix(in srgb, var(--tone6) 30%, transparent); }
+.ms6-top, .ms6-bot { display: flex; align-items: center; justify-content: center; gap: var(--space-4); max-width: 184px; height: calc((1 - var(--p)) * 16px); overflow: hidden; opacity: calc(1 - var(--p) * 2); white-space: nowrap; }
+.ms6-top span, .ms6-bot { text-overflow: ellipsis; }
+.ms6-top span { overflow: hidden; }
+.ms6-top { font: var(--type-caption-2-strong); color: var(--tone6); }
+.ms6.is-on .ms6-top, .ms6.is-dim .ms6-top { color: var(--c-text-2); }
+.is-live .ms6-top svg { animation: ms-pulse 1.6s ease-in-out infinite; }
+.ms6-bot { font: var(--type-caption-2); color: var(--c-text-2); }
+.ms6-main { display: flex; align-items: center; justify-content: center; height: calc(36px - var(--p) * 12px); }   /* вне-токенов: строка главного — одной высоты во всех состояниях */
+.ms6-score { font: 600 calc(28px - var(--p) * 8px)/1 var(--font-mono); color: var(--c-text); }   /* вне-токенов: как счёт в MatchCover */
+.ms6-word { font: 700 calc(22px - var(--p) * 6px)/1 var(--font-sans); color: var(--c-text); white-space: nowrap; }   /* вне-токенов: ужимается при прокрутке */
+.mcv-flip.is-struck { position: relative; opacity: .5; }
+.mcv-flip.is-struck::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 2px; background: var(--c-danger); }
+.ms6-pips { display: inline-flex; gap: var(--space-2); }
+.ms6-pip { display: inline-grid; place-items: center; width: 24px; height: 22px; border-radius: var(--radius-4); background: var(--c-control); font: var(--type-micro); color: var(--c-text-2); }
+.ms6-pip.is-ban { color: var(--c-text-3); text-decoration: line-through; }
+.ms6-pip.is-pick { box-shadow: inset 0 0 0 1px var(--c-text-2); color: var(--c-text); }
+.ms6-pip.is-now { background: var(--c-text); color: var(--c-page); animation: ms-pulse 1.6s ease-in-out infinite; }
+.ms6-pip.is-wait { background: none; box-shadow: inset 0 0 0 1px var(--c-border); }
+.ms6-ticks { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ms6-ticks i { width: 4px; height: 16px; border-radius: 1px; background: var(--c-border); }
+.ms6-ticks i.is-past { background: var(--c-text-2); }
+.ms6-ticks i.is-now { height: 22px; background: var(--c-text); animation: ms-pulse 1.6s ease-in-out infinite; }
+.ms6-tip { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-4) var(--space-12); max-width: 300px; text-align: left; }
+.ms6-tip b { grid-column: 1 / -1; font: var(--type-caption-1-strong); color: var(--c-text); }
+.ms6-tip > span { display: contents; font: var(--type-caption-1); color: var(--c-text); }
+.ms6-tip small { font: var(--type-caption-1); color: var(--c-text-3); }
+[data-radix-popper-content-wrapper]:has(.ms6-tip) { z-index: 1100 !important; }   /* обложка — 1001 */   /* подсказка — поверх прилипшей обложки и шапки сайта */
+
+/* ── v7 · Сжатая обложка — как в продукте: у капсулы при сжатии уходят рамка, фон и свечение, остаётся просто время или счёт ── */
+.ms--fixed .ms6 { width: calc(208px * (1 - var(--p))); min-width: 0; height: calc(84px - var(--p) * 52px);   /* вне-токенов: размер капсулы, при сжатии — по содержимому */
+  background: color-mix(in srgb, var(--c-page) calc((1 - var(--p)) * 55%), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone6) calc((1 - var(--p)) * 45%), transparent), 0 0 24px color-mix(in srgb, var(--tone6) calc((1 - var(--p)) * 20%), transparent); }
+.ms--fixed.is-compact .ms6:hover { box-shadow: none; }
+.ms--fixed.is-compact .ms6 { min-width: max-content; }   /* сжатая — по содержимому; раскрытая — ровно 208 (v8: оборот не раздвигает) */
+.ms8-in { min-width: 0; }   /* без overflow: он сплющивает 3D и оборот виден зеркально */
+.ms8-back { min-width: 0; overflow: hidden; }
+
+/* ── v8–v10: сжатая — время (у особых состояний — со значком), а не слово (дирижёр: «Свет · Тьма» в сжатой — странно) ── */
+.ms6-mini { display: none; align-items: center; gap: var(--space-6); }
+.ms6-mini > svg { color: var(--tone6); }
+.ms--fixed.is-compact .ms6-main--full { display: none; }
+.ms--fixed.is-compact .ms6-mini { display: flex; }
+
+/* v8 · Переворот: наведение — капсула переворачивается, на обороте подробности */
+.ms8 { perspective: 600px; padding: 0; }
+.ms8-in { position: relative; display: grid; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.ms8-face, .ms8-back { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc((1 - var(--p)) * 2px); backface-visibility: hidden; }   /* вне-токенов: отступ уходит при сжатии */
+.ms8-back { transform: rotateX(180deg); align-items: stretch; gap: var(--space-2); padding: 0 var(--space-12); }
+.ms8-back > span { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-8); font: var(--type-caption-2); color: var(--c-text); text-align: left; }
+.ms8-back > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms8-back small { font: var(--type-caption-2); color: var(--c-text-3); }
+.ms--fixed:not(.is-compact) .ms8:hover .ms8-in, .ms--fixed:not(.is-compact) .ms8:focus-visible .ms8-in { transform: rotateX(180deg); }
+
+/* v9 · Шторка: из-под обложки поверх страницы */
+.ms9-drawer { position: absolute; left: var(--space-16); right: var(--space-16); top: 100%; z-index: -1; display: flex; align-items: center; gap: var(--space-8); padding: var(--space-16) var(--space-16) var(--space-10); margin-top: -8px;   /* вне-токенов: заходит под край обложки */
+  border-radius: 0 0 var(--radius-12) var(--radius-12); background: var(--c-surface-widget-stuck); box-shadow: 0 12px 24px color-mix(in srgb, var(--w-page) 60%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--tone6, var(--c-text-3)) 70%, transparent);
+  transform: translateY(-100%); opacity: 0; pointer-events: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1), opacity .2s; }
+.ms9-drawer { --tone6: var(--c-text-3); }
+.ms9-drawer.is-live { --tone6: var(--c-live); } .ms9-drawer.is-warn { --tone6: var(--c-gold); } .ms9-drawer.is-bad { --tone6: var(--c-danger); } .ms9-drawer.is-on { --tone6: var(--c-text-2); }
+.ms9-drawer.is-open { transform: none; opacity: 1; pointer-events: auto; }
+.is-compact .ms9-drawer { display: none; }
+.ms9-t { display: inline-flex; align-items: center; gap: var(--space-6); margin-right: var(--space-8); font: var(--type-caption-1-strong); color: var(--tone6); white-space: nowrap; }
+.tone-on .ms9-t, .tone-dim .ms9-t { color: var(--c-text); }
+.ms9-cell { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-6) var(--space-10); border-radius: var(--radius-8); background: var(--c-control); }
+.ms9-cell small { font: var(--type-caption-2); color: var(--c-text-3); }
+.ms9-cell b { font: var(--type-caption-1-strong); color: var(--c-text); white-space: nowrap; }
+.ms9.is-open { box-shadow: inset 0 0 0 1px var(--tone6), 0 0 28px color-mix(in srgb, var(--tone6) 30%, transparent); }
+
+/* v10 · Карточка по клику: заголовок со значком, строки, действие */
+[data-radix-popper-content-wrapper]:has(.ms10-card) { z-index: 1100 !important; }   /* обложка — 1001 */
+.ms10-card { display: flex; flex-direction: column; gap: var(--space-12); width: 360px; padding: var(--space-4); }
+.ms10-card { --tone6: var(--c-text-2); }
+.ms10-card.is-live { --tone6: var(--c-live); } .ms10-card.is-warn { --tone6: var(--c-gold); } .ms10-card.is-bad { --tone6: var(--c-danger); }
+.ms10-hd { display: flex; align-items: center; gap: var(--space-10); }
+.ms10-hd b { font: var(--type-body-2-strong); color: var(--c-text); }
+.ms10-ic { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-8); background: color-mix(in srgb, var(--tone6) 18%, transparent); color: var(--tone6); }
+.ms10-rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-6) var(--space-12); }
+.ms10-rows > span { display: contents; font: var(--type-caption-1); color: var(--c-text); }
+.ms10-rows small { font: var(--type-caption-1); color: var(--c-text-3); }
+.ms10-veto { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.ms10-pip { display: flex; flex-direction: column; width: auto; height: auto; padding: var(--space-4) var(--space-6); }
+.ms10-pip b { font: var(--type-caption-2-strong); }
+.ms10-pip small { font: var(--type-micro); color: inherit; opacity: .8; white-space: nowrap; }
+.ms10-pip.is-ban b, .ms10-pip.is-ban small { text-decoration: none; } .ms10-pip.is-ban b { text-decoration: line-through; }
+.ms10-act { align-self: stretch; }
+.ms10[data-state='open'] { box-shadow: inset 0 0 0 1px var(--tone6), 0 0 28px color-mix(in srgb, var(--tone6) 30%, transparent); }
+
+/* ── v11–v13: переворачивается вся карточка; вид — на обеих сторонах, у кнопки своего фона нет (дирижёр: «чёрный блок времени — фигово») ── */
+.ms--fixed .ms6.ms11, .ms--fixed .ms6.ms11:hover { background: none; box-shadow: none; }
+.ms11 .ms8-face, .ms11 .ms8-back { position: relative; overflow: hidden; border-radius: var(--radius-12); transition: background .2s, box-shadow .2s; }
+.ms11 .ms8-face > *, .ms11 .ms8-back > * { position: relative; z-index: 1; }
+.ms8-back > .ms11-bt { display: flex; align-items: center; gap: var(--space-4); font: var(--type-caption-2-strong); color: var(--tone6); }
+.ms11.is-on .ms11-bt, .ms11.is-dim .ms11-bt { color: var(--c-text); }
+.ms11 .mcv-flip > span { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+
+/* v11 · Без коробки: цифры прямо на обложке, состояние — свечением за ними */
+.ms11--bare .ms8-face { background: radial-gradient(closest-side, color-mix(in srgb, var(--tone6) 26%, transparent), transparent); }
+.ms11--bare .ms8-back { background: radial-gradient(closest-side, color-mix(in srgb, var(--w-page) 85%, transparent), color-mix(in srgb, var(--w-page) 35%, transparent)); }
+.ms11--bare .ms6-top { letter-spacing: .02em; }
+
+/* v12 · Стекло: матовая карточка, подкрашена состоянием, блик по верхнему краю */
+.ms11--glass .ms8-face, .ms11--glass .ms8-back {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone6) 22%, transparent), color-mix(in srgb, var(--c-text) 4%, transparent));
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-text) 24%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c-text) 10%, transparent), 0 8px 24px color-mix(in srgb, var(--w-page) 40%, transparent); }
+.ms11--glass .ms8-back { background: linear-gradient(180deg, color-mix(in srgb, var(--tone6) 14%, transparent), color-mix(in srgb, var(--w-page) 40%, transparent)); }
+
+/* v13 · Цвета команд: фон — размытые лого, слева одна команда, справа другая */
+.ms11--team .ms8-face::before, .ms11--team .ms8-back::before { content: ''; position: absolute; inset: calc(-1 * var(--space-16)); z-index: 0;
+  background: var(--la) left -10% center / 60% no-repeat, var(--lb) right -10% center / 60% no-repeat; filter: blur(14px) saturate(2); opacity: .9; }
+.ms11--team .ms8-face::after, .ms11--team .ms8-back::after { content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--w-page) 30%, transparent), color-mix(in srgb, var(--w-page) 60%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-text) 12%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--tone6) 70%, transparent); }
+.ms11--team .ms8-back::after { background: color-mix(in srgb, var(--w-page) 72%, transparent); }
+
+/* сжатая — как в продукте: без фона, без свечения */
+.ms--fixed.is-compact .ms11 .ms8-face { background: none; box-shadow: none; backdrop-filter: none; }
+.ms--fixed.is-compact .ms11 .ms8-face::before, .ms--fixed.is-compact .ms11 .ms8-face::after { display: none; }
+
+/* ── v14–v17 · на основе v11: без коробки, плавное свечение (слои + размытие, без края эллипса); подробности — без переворота ── */
+.ms--fixed .ms6.ms14, .ms--fixed .ms6.ms14:hover { position: relative; display: grid; place-items: center; background: none; box-shadow: none; overflow: visible; }
+.ms14 > .ms14-face, .ms14 > .ms14-back { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc((1 - var(--p)) * 2px); width: 100%; height: 100%; transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1), filter .35s ease; }   /* вне-токенов: отступ уходит при сжатии */
+.ms14 .mcv-flip > span { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.ms14-glow { position: absolute; inset: calc(-1 * var(--space-24)) calc(-1 * var(--space-40)); z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--tone6) 30%, transparent) 0%, color-mix(in srgb, var(--tone6) 18%, transparent) 30%, color-mix(in srgb, var(--tone6) 7%, transparent) 55%, transparent 75%);
+  filter: blur(18px); opacity: calc(1 - var(--p)); transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .35s, background .35s; }
+.ms14.is-on .ms14-glow, .ms14.is-dim .ms14-glow { --tone6: var(--c-text-3); }
+.ms14-back { align-items: stretch !important; gap: var(--space-2) !important; padding: 0 var(--space-12); opacity: 0; pointer-events: none; }
+.ms14-bt { display: flex; align-items: center; justify-content: center; gap: var(--space-4); font: var(--type-caption-2-strong); color: var(--tone6); }
+.ms14.is-on .ms14-bt, .ms14.is-dim .ms14-bt { color: var(--c-text); }
+.ms14-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-8); font: var(--type-caption-2); color: var(--c-text); text-align: left; }
+.ms14-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms14-row small { font: var(--type-caption-2); color: var(--c-text-3); }
+.ms--fixed:not(.is-compact) .ms14:is(:hover, :focus-visible) > .ms14-back { opacity: 1; }
+.ms--fixed.is-compact .ms14 > .ms14-back { display: none; }
+
+/* v14 · Растворение: главное тает в размытии, подробности проявляются из размытия */
+.ms14--fade > .ms14-back { filter: blur(6px); }
+.ms--fixed:not(.is-compact) .ms14--fade:is(:hover, :focus-visible) > .ms14-face { opacity: 0; filter: blur(6px); transform: scale(.96); }
+.ms--fixed:not(.is-compact) .ms14--fade:is(:hover, :focus-visible) > .ms14-back { filter: none; }
+
+/* v15 · Подъём: главное уходит вверх, строки поднимаются снизу по одной */
+.ms14--rise { clip-path: inset(calc(-1 * var(--space-40)) calc(-1 * var(--space-64)) 0 calc(-1 * var(--space-64))); }
+.ms14--rise .ms14-bt, .ms14--rise .ms14-row { opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 50ms); }
+.ms--fixed:not(.is-compact) .ms14--rise:is(:hover, :focus-visible) > .ms14-face { opacity: 0; transform: translateY(-14px); }
+.ms--fixed:not(.is-compact) .ms14--rise:is(:hover, :focus-visible) :is(.ms14-bt, .ms14-row) { opacity: 1; transform: none; }
+
+/* v16 · Раскрытие: свечение расплывается шире и темнеет в мягкую подложку, подробности — в нём */
+.ms--fixed:not(.is-compact) .ms14--bloom:is(:hover, :focus-visible) > .ms14-glow { transform: scale(1.25);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--w-page) 80%, transparent) 0%, color-mix(in srgb, var(--w-page) 65%, transparent) 35%, color-mix(in srgb, var(--tone6) 12%, transparent) 60%, transparent 78%); }
+.ms14--bloom > .ms14-back { transform: scale(.94); }
+.ms--fixed:not(.is-compact) .ms14--bloom:is(:hover, :focus-visible) > .ms14-face { opacity: 0; transform: scale(1.06); }
+.ms--fixed:not(.is-compact) .ms14--bloom:is(:hover, :focus-visible) > .ms14-back { transform: none; }
+
+/* v17 · Проявление: мягкая маска проходит слева направо — главное стирается, подробности проступают */
+.ms14--wipe > .ms14-face, .ms14--wipe > .ms14-back { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 300% 100%; mask-size: 300% 100%; transition: -webkit-mask-position .6s ease, mask-position .6s ease, opacity .01s; }   /* вне-токенов: маска — служебный ч/б */
+.ms14--wipe > .ms14-face { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.ms14--wipe > .ms14-back { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: 1; }
+.ms--fixed:not(.is-compact) .ms14--wipe:is(:hover, :focus-visible) > .ms14-face { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+.ms--fixed:not(.is-compact) .ms14--wipe:is(:hover, :focus-visible) > .ms14-back { -webkit-mask-position: 0 0; mask-position: 0 0; }
+
+/* ── v18–v21 · от v12 (стекло): наведение — карточка раскрывается вниз поверх строки турнира ── */
+.ms--fixed .ms6.ms18, .ms--fixed .ms6.ms18:hover { position: relative; display: block; background: none; box-shadow: none; overflow: visible; z-index: 3; }
+.ms18-card { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc((1 - var(--p)) * 2px); min-height: 100%; padding: calc((1 - var(--p)) * 10px) var(--space-12); border-radius: var(--radius-12); overflow: hidden;   /* вне-токенов: поле уходит при сжатии */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone6) 22%, transparent), color-mix(in srgb, var(--c-text) 4%, transparent));
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-text) 24%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c-text) 10%, transparent), 0 8px 24px color-mix(in srgb, var(--w-page) 40%, transparent);
+  transition: background .3s, box-shadow .3s; }
+.ms18 .mcv-flip > span { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.ms18-more { display: grid; grid-template-rows: 1fr; width: 100%; }
+.ms18-more-in { display: grid; min-height: 0; overflow: hidden; }
+.ms18-more-in > * { grid-area: 1 / 1; transition: opacity .25s; }
+.ms18-rows { display: flex; flex-direction: column; gap: var(--space-2); opacity: 0; visibility: hidden; }
+.ms18 .ms6-bot { text-align: center; }
+.ms--fixed:not(.is-compact) .ms18:is(:hover, :focus-visible) .ms18-card { background: linear-gradient(180deg, color-mix(in srgb, var(--tone6) 20%, color-mix(in srgb, var(--w-page) 60%, transparent)), color-mix(in srgb, var(--w-page) 70%, transparent)); }
+.ms--fixed:not(.is-compact) .ms18:is(:hover, :focus-visible) .ms6-bot { opacity: 0; }
+.ms--fixed:not(.is-compact) .ms18:is(:hover, :focus-visible) .ms18-rows { opacity: 1; visibility: visible; transition-delay: .08s; }
+.ms--fixed:not(.is-compact) .ms18:is(:hover, :focus-visible) .ms18-more-in > .ms6-bot { visibility: hidden; }
+.ms--fixed:not(.is-compact) .ms18:not(:hover):not(:focus-visible) .ms18-more-in { max-height: 14px; }   /* вне-токенов: одна строка подписи */
+.ms18-more-in { max-height: 64px; transition: max-height .35s cubic-bezier(.2, .8, .2, 1); }   /* вне-токенов: 3 строки подробностей */
+.ms--fixed.is-compact .ms18-card { position: static; padding: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.ms--fixed.is-compact .ms18-more, .ms--fixed.is-compact .ms18-bar { display: none; }
+
+/* v19 · Живой контур: по краю бежит свет цветом состояния (у «идёт» и вето — по кругу, у остальных — стоит) */
+@property --ms19a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.ms18--rim .ms18-card::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;   /* вне-токенов: толщина контура */
+  background: conic-gradient(from var(--ms19a), transparent 0 55%, color-mix(in srgb, var(--tone6) 30%, transparent) 70%, var(--tone6) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }   /* вне-токенов: служебная маска */
+.ms18--rim.is-live .ms18-card::before, .is-veto .ms18--rim .ms18-card::before { animation: ms19 3.2s linear infinite; }
+.ms18--rim .ms18-card::before { --ms19a: 200deg; }
+@keyframes ms19 { to { --ms19a: 360deg; } }
+.ms--fixed.is-compact .ms18--rim .ms18-card::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .ms18--rim .ms18-card::before { animation: none !important; } }
+
+/* v20 · Неон: цифры светятся цветом состояния без плиток, стекло проявляется только при наведении */
+.ms18--neon .ms18-card { background: transparent; backdrop-filter: none; box-shadow: none; }
+.ms18--neon .mcv-flip > span { background: none; box-shadow: none; }
+.ms18--neon .mcv-flip > span::after { display: none; }
+.ms18--neon :is(.mcv-flip, .ms6-main b, .ms6-main .num) { text-shadow: 0 0 12px color-mix(in srgb, var(--tone6) 70%, transparent), 0 0 28px color-mix(in srgb, var(--tone6) 35%, transparent); }
+.ms18--neon.is-on :is(.mcv-flip, .ms6-main b, .ms6-main .num), .ms18--neon.is-dim :is(.mcv-flip, .ms6-main b, .ms6-main .num) { text-shadow: 0 0 14px color-mix(in srgb, var(--c-text) 30%, transparent); }
+.ms--fixed:not(.is-compact) .ms18--neon:is(:hover, :focus-visible) .ms18-card { backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-text) 24%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c-text) 10%, transparent), 0 8px 24px color-mix(in srgb, var(--w-page) 40%, transparent); }
+.ms--fixed.is-compact .ms18--neon :is(.mcv-flip, .ms6-main b, .ms6-main .num) { text-shadow: none; }
+
+/* v21 · Шкала: снизу тонкая полоса — сколько прошло (вето 5 из 7, время карты, задержка) */
+.ms18-bar { position: absolute; left: var(--space-12); right: var(--space-12); bottom: var(--space-6); height: 2px; border-radius: var(--radius-2); background: color-mix(in srgb, var(--c-text) 10%, transparent); overflow: hidden; }   /* вне-токенов: толщина шкалы */
+.ms18-bar::after { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--prog)); background: linear-gradient(90deg, color-mix(in srgb, var(--tone6) 40%, transparent), var(--tone6)); box-shadow: 0 0 8px var(--tone6); }
+.ms18--bar.is-live .ms18-bar::after { animation: ms21 2s ease-in-out infinite; }
+@keyframes ms21 { 50% { filter: brightness(1.5); } }
+.ms18--bar .ms18-card { padding-bottom: var(--space-12); }
+
+/* ── v22–v25 · на основе v11 (без коробки): вместо стекла — плавное свечение; на наведении оно темнеет в мягкое пятно и раскрывается вниз с подробностями ── */
+.ms18--v11 .ms18-card, .ms--fixed:not(.is-compact) .ms18--v11:is(:hover, :focus-visible) .ms18-card { overflow: visible; background: none; backdrop-filter: none; box-shadow: none; }
+.ms22-glow { position: absolute; inset: calc(-1 * var(--space-20)) calc(-1 * var(--space-40)); z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--tone6) 30%, transparent) 0%, color-mix(in srgb, var(--tone6) 18%, transparent) 30%, color-mix(in srgb, var(--tone6) 7%, transparent) 55%, transparent 75%);
+  filter: blur(18px); opacity: calc(1 - var(--p)); transition: background .35s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.ms18--v11.is-on .ms22-glow, .ms18--v11.is-dim .ms22-glow { --tone6: var(--c-text-3); }
+.ms--fixed:not(.is-compact) .ms18--v11:is(:hover, :focus-visible) .ms22-glow { transform: scale(1.25, 1.35); filter: blur(12px);
+  background: radial-gradient(ellipse at center, var(--w-page) 0%, color-mix(in srgb, var(--w-page) 96%, transparent) 45%, color-mix(in srgb, var(--w-page) 60%, transparent) 60%, color-mix(in srgb, var(--tone6) 10%, transparent) 70%, transparent 80%); }
+.ms18--v11 .mcv-flip > span { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.ms--fixed.is-compact .ms22-glow { display: none; }
+
+/* v23 · Дыхание: вместо контура — свечение дышит (у «идёт» и вето), у остальных стоит */
+.ms18--rim.ms18--v11 .ms18-card::before { display: none; }
+.ms18--rim.ms18--v11.is-live .ms22-glow, .is-veto .ms18--rim.ms18--v11 .ms22-glow { animation: ms23 2.6s ease-in-out infinite; }
+@keyframes ms23 { 50% { opacity: .55; transform: scale(1.12); } }
+.ms--fixed:not(.is-compact) .ms18--rim.ms18--v11:is(:hover, :focus-visible) .ms22-glow { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ms18--v11 .ms22-glow { animation: none !important; } }
+
+/* v24 · Неон: цифры светятся, без плиток — как v20, но без стекла и на наведении */
+.ms--fixed:not(.is-compact) .ms18--neon.ms18--v11:is(:hover, :focus-visible) .ms18-card { backdrop-filter: none; box-shadow: none; }
+.ms18--neon.ms18--v11 .mcv-flip > span { background: none; }
+
+/* v25 · Шкала: тонкая светящаяся полоса под подписью, без коробки */
+.ms18--bar.ms18--v11 .ms18-bar { left: var(--space-24); right: var(--space-24); }
+
+/* ── v26–v29 · покой — ровно v11; подробности — без подложек и без раскрытия ── */
+.ms--fixed .ms6.ms26, .ms--fixed .ms6.ms26:hover { position: relative; overflow: visible; background: none; box-shadow: none; z-index: 2; }
+.ms26 .mcv-flip > span { background: color-mix(in srgb, var(--c-text) 8%, transparent); }
+.ms26.is-on .ms22-glow, .ms26.is-dim .ms22-glow { --tone6: var(--c-text-3); }
+.ms26 .ms6-bot { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms--fixed.is-compact .ms26 :is(.ms27-note, .ms28, .ms27-why) { display: none; }
+
+/* v26 · Перебор: подпись сама меняется, буквы проявляются из размытия; наведение — останавливает */
+.ms26-cyc { animation: ms26 .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes ms26 { from { opacity: 0; filter: blur(4px); transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .ms26-cyc { animation: none; } }
+
+/* v27 · Разлёт: как развёрнутый Dynamic Island — команды расходятся, по бокам от часов «было» и «стало», снизу «почему» */
+.ms--fixed .mcv-row .mcv-side { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }   /* v32: без :has — класс is-spread ставит JS на наведении */
+.ms--fixed:not(.is-compact) .mcv-row.is-spread .mcv-side--a { transform: translateX(calc(-1 * (var(--space-64) + var(--space-40)))); }
+.ms--fixed:not(.is-compact) .mcv-row.is-spread .mcv-side--b { transform: translateX(calc(var(--space-64) + var(--space-40))); }
+.ms27-note { position: absolute; top: 50%; display: flex; flex-direction: column; gap: var(--space-2); width: 112px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.ms27-note small { font: var(--type-caption-2); color: var(--c-text-3); }
+.ms27-note b { font: var(--type-caption-1-strong); color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms27-note--l { right: calc(100% - var(--space-8)); text-align: right; transform: translate(var(--space-16), -50%); }
+.ms27-note--r { left: calc(100% - var(--space-8)); text-align: left; transform: translate(calc(-1 * var(--space-16)), -50%); }
+.ms--fixed:not(.is-compact) .ms26--split:is(:hover, :focus-visible) .ms27-note { opacity: 1; transform: translate(0, -50%); transition-delay: .08s; }
+.ms27-bot { display: grid; max-width: 100%; }
+.ms27-bot > * { grid-area: 1 / 1; justify-self: center; transition: opacity .25s, filter .25s; }
+.ms27-bot > :last-child { opacity: 0; filter: blur(3px); }
+.ms--fixed:not(.is-compact) .ms26:is(:hover, :focus-visible) .ms27-bot > :first-child { opacity: 0; filter: blur(3px); }
+.ms--fixed:not(.is-compact) .ms26:is(:hover, :focus-visible) .ms27-bot > :last-child { opacity: 1; filter: none; }
+
+/* v28 · Схема: на наведении подпись становится мини-схемой */
+.ms28 { display: flex; align-items: center; justify-content: center; font: var(--type-caption-2); color: var(--c-text-2); white-space: nowrap; }
+.ms28 b { font: var(--type-caption-2-strong); color: var(--c-text); }
+.ms28 s { color: var(--c-text-3); }
+.ms28-tl { display: flex; align-items: center; gap: var(--space-6); }
+.ms28-line { position: relative; width: 72px; height: 2px; border-radius: var(--radius-2); background: color-mix(in srgb, var(--c-text) 14%, transparent); }   /* вне-токенов: линия схемы */
+.ms28-line::before { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p28)); border-radius: inherit; background: var(--tone6); box-shadow: 0 0 6px var(--tone6); }
+.ms28-line em { position: absolute; left: 50%; bottom: var(--space-4); transform: translateX(-50%); font: var(--type-micro); font-style: normal; color: var(--tone6); }
+.ms28-ic { display: flex; align-items: center; gap: var(--space-4); }
+.ms28-ic > svg { color: var(--tone6); }
+.ms28-rounds { display: flex; align-items: center; gap: var(--space-6); }
+.ms28-split { width: 96px; height: 4px; border-radius: var(--radius-2); background: linear-gradient(90deg, var(--c-text) calc(var(--a) / (var(--a) + var(--b)) * 100%), color-mix(in srgb, var(--c-text) 25%, transparent) 0); }   /* вне-токенов: полоса раундов */
+.ms28-maps { display: flex; align-items: center; gap: var(--space-4); }
+.ms28-maps i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--c-text) 25%, transparent); }   /* вне-токенов: точка карты */
+.ms28-maps i.is-a { background: var(--c-text); }
+.ms28-maps span { margin-left: var(--space-4); font: var(--type-caption-2-strong); color: var(--c-text); }
+
+/* v29 · Лента: слово состояния — плашка с косой штриховкой, как «TECHNICAL PAUSE» в эфире; на наведении по ней бегут подробности */
+.ms29 { position: relative; display: block; width: 168px; height: 18px; overflow: hidden; border-radius: var(--radius-4);   /* вне-токенов: высота ленты */
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--tone6) 22%, transparent) 0 6px, color-mix(in srgb, var(--tone6) 8%, transparent) 6px 12px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone6) 35%, transparent); }
+.ms26.is-on .ms29, .ms26.is-dim .ms29 { --tone6: var(--c-text-3); }
+.ms26.is-warn .ms29, .ms26.is-bad .ms29, .ms26.is-live .ms29 { animation: ms29 1.6s linear infinite; background-size: 17px 17px; }   /* вне-токенов: шаг штриховки */
+@keyframes ms29 { to { background-position: 17px 0; } }
+.ms29-in { position: absolute; inset: 0; display: flex; align-items: center; gap: var(--space-6); padding: 0 var(--space-8); font: var(--type-caption-2-strong); color: var(--c-text); white-space: nowrap; }
+.ms29-in > svg { flex: none; color: var(--tone6); }
+.ms26.is-on .ms29-in > svg, .ms26.is-dim .ms29-in > svg { color: var(--c-text); }
+.ms29-word { flex: 1; text-align: center; transition: opacity .2s; }
+.ms29-run { position: absolute; left: 100%; opacity: 0; font: var(--type-caption-2); }
+.ms--fixed:not(.is-compact) .ms26--tape:is(:hover, :focus-visible) :is(.ms29-word, .ms29-in > svg) { opacity: 0; }
+.ms--fixed:not(.is-compact) .ms26--tape:is(:hover, :focus-visible) .ms29-run { opacity: 1; animation: ms29run 9s linear infinite; }
+@keyframes ms29run { from { transform: translateX(-140px); } to { transform: translateX(calc(-100% - 168px)); } }
+.ms--fixed.is-compact .ms29 { display: none; }
+@media (prefers-reduced-motion: reduce) { .ms29, .ms29-run { animation: none !important; } }
+
+/* v31: подпись линии схемы — под линией, а не над (дирижёр: «+1:30 снизу, чтобы нормальные отступы») */
+.ms28-line em { bottom: auto; top: var(--space-4); }
+.ms26 .ms27-bot { padding-bottom: var(--space-4); }
+
+/* ── v32 · плавность при прокрутке: свечение без filter: blur (размытие перерисовывалось каждый кадр) — мягкость даёт сам градиент из 7 ступеней; отдельный слой — только прозрачность ── */
+.ms26 .ms22-glow { filter: none; inset: calc(-1 * var(--space-32)) calc(-1 * var(--space-64)); will-change: opacity; transition: none; contain: strict;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tone6) 26%, transparent) 0%, color-mix(in srgb, var(--tone6) 21%, transparent) 18%, color-mix(in srgb, var(--tone6) 14%, transparent) 36%, color-mix(in srgb, var(--tone6) 8%, transparent) 54%, color-mix(in srgb, var(--tone6) 4%, transparent) 70%, color-mix(in srgb, var(--tone6) 1%, transparent) 86%, transparent 100%); }

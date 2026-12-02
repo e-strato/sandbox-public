@@ -1,5 +1,5 @@
 /** Лаба cs-match v7: копия шапки матча движка (Header v3) — у идущей карты счёт раундов вместо минуты; кнопок «События» и «Настройки графика» Доты нет (settings не рисуем). */
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { DB, img } from '@/data/db'
 import { Icon } from '@/atoms/Icon'
 import { Button } from '@/atoms/Button'
@@ -46,6 +46,8 @@ export function Header({ state, case: kase = 'none', value, onChange, onShare, s
   const [own, setOwn] = useState(view.cur)
   const cur = value ?? own
   const pick = (v: number) => { if (value === undefined) setOwn(v); onChange?.(v) }
+  // разбор cs-table: ?tab=N — открыть сразу вкладку карты N (Map 2 — сыгранная)
+  useEffect(() => { const n = new URLSearchParams(location.search).get('tab'); if (n) setTimeout(() => pick(+n), 50) }, [])
 
   if (status === 'loading') return (
     <Loading className="match-header">

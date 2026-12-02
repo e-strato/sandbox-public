@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<title>Матч CS2 · лаба</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800;900&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=Geist+Mono:wght@400;500;600;700&display=swap" />
+<!-- единая база лабы: страница лежит в lab/cs-match/_vN/ → база на два уровня выше -->
+<script src="../../_db/_db.js"></script>
+<script src="../../_db/_fake.js"></script>
+<script>
+  // лаба cs-match v8+: игроки CS2 (настоящие составы на ноябрь 2026, фото — Liquipedia) — в единую базу лабы, чтобы работали PlayerPhoto и ячейка «фото» таблицы
+  ;[['frozen', 'faze-clan'], ['jcobbb', 'faze-clan'], ['Twistzz', 'faze-clan'], ['JBOEN', 'faze-clan'], ['Neityu', 'faze-clan'], ['bLitz', 'the-mongolz'], ['Techno', 'the-mongolz'], ['910', 'the-mongolz'], ['cobrazera', 'the-mongolz'], ['nin9', 'the-mongolz']]
+    .forEach(([nick, team]) => { window.DB_DATA.players['cs-' + nick] = { id: 'cs-' + nick, nick, team, game: 'cs2', photo: 'cs-match/img/p/' + nick + '.jpg', src: ['liquipedia'] } })
+</script>
+<script src="../../_db/db.js"></script>
+<script>window.DB.setBase("../../")</script>
+<script>
+  // лаба cs-match: команды матча в базе — FaZe Clan и The MongolZ (CS2) вместо PARIVISION и Team Spirit (live-матч страницы); страница матча — наша, Dota-данные под ней не трогаем
+  ;[[9572001, 'faze-clan'], [7119388, 'the-mongolz']].forEach(([od, cs]) => { const t = window.DB.team(od), c = window.DB.team(cs); if (t && c) Object.assign(t, { name: c.name, mid: c.mid ?? c.tag, tag: c.tag, logo: c.logo, logoSrc: c.logoSrc }) })
+</script>
+<script src="../../_db/compat.js"></script>
+<script src="../../gs-match/data/_matches.js"></script>
+  <script type="module" crossorigin src="./assets/page-CnwCvzSj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/page-7NquoK5D.css">
+</head>
+<body>
+<div id="root"></div>
+</body>
+</html>

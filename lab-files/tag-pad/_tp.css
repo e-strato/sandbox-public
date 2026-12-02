@@ -1,0 +1,9 @@
+/* Лаба tag-pad (дирижёр 01.12: «зачем справа 9, если слева 2»). Сейчас (EntityTag.css): игрок — пилюля, справа 9 при любом размере; команда/турнир — S 7 · M 8 · L 10, скругление 4–5.
+   Отступ справа нужен только для плашки при наведении. Правим только поля и скругление тега. */
+/* плашка у всех сразу — как при наведении */
+html[data-tpbg="all"] a.etag:not(.etag--hero):not(.etag--plain) { background: var(--etag-bg-h); }
+/* v1 · Справа 6 — пилюля остаётся, у всех тегов справа 6 */
+html[data-tp="6"] .etag.etag { padding-right: 6px !important; }
+/* v2 · Прямоугольник — игрок тоже со скруглением 5 (как команда L), справа 5 у всех */
+html[data-tp="r"] .etag.etag { padding-right: 5px !important; }
+html[data-tp="r"] .etag--player { --etag-r: 5px !important; border-radius: 5px !important; }
