@@ -1,0 +1,5 @@
+import{j as s}from"./iframe-C8yoE2kc.js";import{T as o}from"./Transfers-B8NqL7Ou.js";/* empty css                */const a={title:"Движок/Общие/Трансферы/Transfers v2",component:o,decorators:[t=>s.jsx("div",{className:"eng-surface",style:{width:320},children:s.jsx(t,{})})],parameters:{docs:{description:{component:"Трансферы движка v2 — правая колонка 320: переход стрелкой цветом, строки без подсветки (лаба transfers-arrow v2, задача 133-12). Страницы: список турниров (все), команда (её переходы)."}}}},e={},r={args:{team:"team-spirit"}};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:"{}",...e.parameters?.docs?.source}}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  args: {
+    team: 'team-spirit'
+  }
+}`,...r.parameters?.docs?.source}}};const c=["Все","Команда"],i=Object.freeze(Object.defineProperty({__proto__:null,__namedExportsOrder:c,default:a,Все:e,Команда:r},Symbol.toStringTag,{value:"Module"}));export{i as _};
